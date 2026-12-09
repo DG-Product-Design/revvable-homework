@@ -3,7 +3,6 @@ import type { HeroProps } from './Shared';
 import { cn } from '../lib/cn';
 import { InventoryLink, AskLink } from './Shared';
 import { chandler } from './dealers';
-import './terrain.css';
 
 const terrains = ['trail', 'street', 'water'] as const;
 export type TerrainId = (typeof terrains)[number];
@@ -11,19 +10,23 @@ export type TerrainId = (typeof terrains)[number];
 export interface TerrainSelectorProps {
   value: TerrainId;
   onChange: (terrain: TerrainId) => void;
+  className?: string;
 }
 
 const terrainOptions = {
   trail: {
-    name: 'Trail', inventory: 'Explore trail vehicles', topic: 'trail riding', angle: -62,
+    name: 'Trail', inventory: 'Explore trail vehicles', topic: 'trail riding', needle: '-rotate-62',
+    sector: '[clip-path:polygon(1%_93%,2%_76%,5%_61%,9%_47%,15%_33%,22%_22%,30%_14%,50%_93%)]',
     question: 'Which trail vehicles on your lot have room for two riders?',
   },
   street: {
-    name: 'Street', inventory: 'Explore motorcycles', topic: 'street riding', angle: 0,
+    name: 'Street', inventory: 'Explore motorcycles', topic: 'street riding', needle: 'rotate-0',
+    sector: '[clip-path:polygon(30%_14%,36%_9%,43%_6%,50%_5%,57%_6%,64%_9%,70%_14%,50%_93%)]',
     question: 'Which street motorcycles on your lot could I sit on to check the fit?',
   },
   water: {
-    name: 'Water', inventory: 'Explore watercraft', topic: 'getting on the water', angle: 62,
+    name: 'Water', inventory: 'Explore watercraft', topic: 'getting on the water', needle: 'rotate-62',
+    sector: '[clip-path:polygon(70%_14%,78%_22%,85%_33%,91%_47%,95%_61%,98%_76%,99%_93%,50%_93%)]',
     question: 'Which personal watercraft on your lot have a passenger seat?',
   },
 };
@@ -97,7 +100,7 @@ function TerrainIllustration({ value, prefix }: { value: TerrainId; prefix: stri
       <path d="M176 0 320 325 464 0" fill="none" stroke="var(--color-base-100)" strokeWidth="5" strokeLinejoin="round" />
       <path fill={reference('ink')} d="M0 0h640v327H0z" />
     </g>
-    <g className="origin-[320px_325px] transition-transform duration-[260ms] ease-[cubic-bezier(.2,.7,.25,1)] motion-reduce:transition-none" style={{ transform: `rotate(${terrainOptions[value].angle}deg)` }}>
+    <g className={cn('origin-[320px_325px] transition-transform duration-260 ease-[cubic-bezier(.2,.7,.25,1)] motion-reduce:transition-none', terrainOptions[value].needle)}>
       <path d="M310 325 317 151q3-10 6 0l7 174Z" fill="#183e40" />
       <path d="m312 323 6-174q2-7 4 0l6 174Z" fill="#ffcb15" />
     </g>
@@ -105,20 +108,20 @@ function TerrainIllustration({ value, prefix }: { value: TerrainId; prefix: stri
   </svg>;
 }
 
-export function TerrainSelector({ value, onChange }: TerrainSelectorProps) {
+export function TerrainSelector({ value, onChange, className }: TerrainSelectorProps) {
   const prefix = useId();
-  return <fieldset className="m-0 w-full max-w-212 min-w-0 self-center border-0 p-0 font-sans text-secondary min-[801px]:col-start-2 min-[801px]:row-span-2 min-[801px]:row-start-1">
+  return <fieldset className={cn('m-0 w-full max-w-212 min-w-0 self-center border-0 p-0 font-sans text-secondary', className)}>
     <legend className="sr-only">Choose your riding terrain</legend>
     <div className="relative isolate w-full">
       <TerrainIllustration value={value} prefix={prefix} />
       {terrains.map(key => (
         // eslint-disable-next-line jsx-a11y/label-has-associated-control -- This illustration sector activates the named radio below.
-        <label aria-hidden="true" key={key} htmlFor={`${prefix}-${key}-input`} className={cn('absolute inset-0 cursor-pointer', `tr-hit-${key}`)} />
+        <label aria-hidden="true" key={key} htmlFor={`${prefix}-${key}-input`} className={cn('absolute inset-0 cursor-pointer', terrainOptions[key].sector)} />
       ))}
     </div>
     <div className="mx-[2%] mt-[clamp(.6rem,1.7vw,1.3rem)] grid grid-cols-3">
       {terrains.map(key => (
-        <label key={key} htmlFor={`${prefix}-${key}-input`} className="tr-choice group relative flex cursor-pointer items-center justify-center">
+        <label key={key} htmlFor={`${prefix}-${key}-input`} className="group relative flex cursor-pointer items-center justify-center not-first:before:absolute not-first:before:left-0 not-first:before:h-[55%] not-first:before:w-px not-first:before:bg-secondary/37">
           <input className="peer sr-only" id={`${prefix}-${key}-input`} type="radio" name={prefix} value={key}
             aria-label={terrainOptions[key].name} checked={value === key} onChange={() => onChange(key)} />
           <span className={cn(
@@ -143,14 +146,17 @@ export function TerrainHero({ dealer = chandler, onAsk }: HeroProps) {
       'min-[801px]:px-[clamp(1.25rem,5.3vw,5.2rem)] min-[801px]:py-[clamp(2.5rem,6vw,6rem)]',
     )}>
       <div className="text-center min-[801px]:col-start-1 min-[801px]:row-start-1 min-[801px]:text-start">
-        <h1 className="font-terrain text-[clamp(3.45rem,11.9vw,6.3rem)] leading-[.93] font-black tracking-[-.085em] italic min-[801px]:text-[clamp(4.1rem,7vw,7.9rem)]">
-          Dial in your <span className="tr-brush-underline mx-auto block w-fit min-[801px]:mx-0">weekend.</span>
+        <h1 className="font-terrain text-[clamp(3.45rem,11.9vw,6.3rem)] leading-0.93 font-black tracking--0.34 italic min-[801px]:text-[clamp(4.1rem,7vw,7.9rem)]">
+          Dial in your <span className={cn(
+            'mx-auto block w-fit min-[801px]:mx-0 after:mt-[.07em] after:ml-[.05em] after:block after:h-[.15em] after:w-[98%] after:bg-primary',
+            'after:[clip-path:polygon(0_73%,7%_44%,19%_27%,38%_11%,58%_4%,78%_15%,95%_44%,100%_62%,84%_47%,69%_45%,46%_54%,27%_72%,1%_100%)]',
+          )}>weekend.</span>
         </h1>
         <p className="mx-auto mt-3 max-w-[36ch] text-[clamp(1rem,1.45vw,1.23rem)] leading-snug text-secondary/85 min-[801px]:mx-0 min-[801px]:mt-5 min-[801px]:max-w-[29ch]">
           Choose where you want to ride. See what’s at {dealer.shortName}.
         </p>
       </div>
-      <TerrainSelector value={terrain} onChange={setTerrain} />
+      <TerrainSelector value={terrain} onChange={setTerrain} className="min-[801px]:col-start-2 min-[801px]:row-span-2 min-[801px]:row-start-1" />
       <div className="flex flex-col items-center gap-2.5 self-start text-center min-[801px]:col-start-1 min-[801px]:row-start-2 min-[801px]:items-start min-[801px]:text-start" aria-live="polite">
         <InventoryLink href={dealer.inventory[terrain]}>{selected.inventory}</InventoryLink>
         <AskLink onClick={() => onAsk(selected.question)}>Ask {dealer.shortName} about {selected.topic}</AskLink>

@@ -6,6 +6,7 @@ import type { PaperPoint, PaperRipple } from './paperRipple';
 
 export interface SurveySheetProps extends ComponentPropsWithRef<'div'>, Partial<RippleSettings> {
   texture: string;
+  mediaClassName?: string;
 }
 
 interface PointerSample extends PaperPoint {
@@ -14,6 +15,7 @@ interface PointerSample extends PaperPoint {
 
 export function SurveySheet({
   texture,
+  mediaClassName,
   rippleEllipticity = rippleDefaults.rippleEllipticity,
   rippleTravel = rippleDefaults.rippleTravel,
   rippleLiftHeight = rippleDefaults.rippleLiftHeight,
@@ -156,19 +158,22 @@ export function SurveySheet({
   return (
     // The wrapper forwards native attributes and event handlers to its caller's div.
     // eslint-disable-next-line react/jsx-props-no-spreading
-    <div {...props} className={cn('survey-sheet relative isolate', className)}>
+    <div {...props} className={cn('relative isolate', className)}>
       <div
-        className="sheet-media pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
+        className={cn(
+          'pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]',
+          mediaClassName,
+        )}
         aria-hidden="true"
       >
         <img
           ref={imageRef}
-          className="sheet-poster absolute inset-0 block size-full object-cover"
+          className="absolute inset-0 block size-full object-cover [object-position:var(--sheet-position,50%_50%)]"
           src={texture}
           alt=""
           draggable="false"
         />
-        <canvas ref={canvasRef} className="sheet-ripple absolute inset-0 block size-full" />
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full" />
       </div>
       {children}
     </div>

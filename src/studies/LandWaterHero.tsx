@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Icon } from '../Icons';
-import { Dialog } from '../Dialog';
+import { Icon } from '../components/Icons';
+import { Dialog } from '../components/Dialog';
 import { DealerBrand } from '../home/Shared';
 import { chandler, type Dealer } from '../home/dealers';
+import { cn } from '../lib/cn';
 import dustSmall from '../../assets/studies/dust-overhead-800.webp';
 import dustLarge from '../../assets/studies/dust-overhead-1600.webp';
 import wakeSmall from '../../assets/studies/wake-800.webp';
@@ -47,7 +48,13 @@ type RevealScene = {
   hasSwitched: boolean;
 };
 
-export function LandWaterHero({ dealer = chandler }: { dealer?: Dealer }) {
+export function LandWaterHero({
+  dealer = chandler,
+  embedded = false,
+}: {
+  dealer?: Dealer;
+  embedded?: boolean;
+}) {
   const [amount, setAmount] = useState(50);
   const [scene, setScene] = useState<RevealScene>({
     position: 50,
@@ -150,13 +157,18 @@ export function LandWaterHero({ dealer = chandler }: { dealer?: Dealer }) {
       : dealer.inventory.seaDoo || dealer.inventory.water;
   const splitStyle: CSSProperties & { '--split': string } = { '--split': `${scene.position}%` };
   return (
-    <section className="land-water" aria-label="Dust and Wake vehicle explorer">
-      <header className="lw-heading">
-        <h1>
-          Dust <span>/</span> Wake
-        </h1>
-        <DealerBrand dealer={dealer} />
-      </header>
+    <section
+      className={cn('land-water', embedded && 'land-water--embedded')}
+      aria-label="Dust and Wake vehicle explorer"
+    >
+      {!embedded && (
+        <header className="lw-heading">
+          <h1>
+            Dust <span>/</span> Wake
+          </h1>
+          <DealerBrand dealer={dealer} />
+        </header>
+      )}
       <div className="lw-frame" style={splitStyle}>
         <div className="lw-scene">
           <img
@@ -253,24 +265,26 @@ export function LandWaterHero({ dealer = chandler }: { dealer?: Dealer }) {
           </div>
         </div>
       </div>
-      <div className="lw-controls">
-        <div role="group" aria-label="Choose a view" className="lw-presets">
-          {views.map(([label, value]) => (
-            <button
-              type="button"
-              key={label}
-              aria-pressed={amount === value}
-              onClick={() => choose(value, true)}
-            >
-              {label}
-            </button>
-          ))}
+      {!embedded && (
+        <div className="lw-controls">
+          <div role="group" aria-label="Choose a view" className="lw-presets">
+            {views.map(([label, value]) => (
+              <button
+                type="button"
+                key={label}
+                aria-pressed={amount === value}
+                onClick={() => choose(value, true)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button className="lw-play" type="button" onClick={toggleCycle}>
+            <span className={playing ? 'lw-pause-icon' : 'lw-play-icon'} aria-hidden="true" />
+            {playing ? 'Pause' : 'Cycle views'}
+          </button>
         </div>
-        <button className="lw-play" type="button" onClick={toggleCycle}>
-          <span className={playing ? 'lw-pause-icon' : 'lw-play-icon'} aria-hidden="true" />
-          {playing ? 'Pause' : 'Cycle views'}
-        </button>
-      </div>
+      )}
       {offerOpen && (
         <Dialog title={`${offer.headline} offer details`} close={() => setOfferOpen(false)}>
           <div className="mt-4 grid gap-3">

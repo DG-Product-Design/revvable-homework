@@ -45,10 +45,10 @@ export const ExploreBothTerrains: StoryObj<typeof meta> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const reveal = canvas.getByRole('slider', { name: 'Reveal side-by-sides' });
-    const hero = requiredElement(canvasElement, '.lw-frame');
-    const photos = [...hero.querySelectorAll('.lw-scene img')];
-    const caption = requiredElement(hero, '.lw-caption');
-    const buttons = within(requiredElement(caption, '.lw-actions'));
+    const hero = requiredElement(canvasElement, '[data-split-frame]');
+    const photos = [...hero.querySelectorAll('img')];
+    const caption = requiredElement(hero, '[data-vehicle-caption]');
+    const buttons = within(requiredElement(caption, '[data-vehicle-actions]'));
     const buttonBoxes = () =>
       buttons.getAllByRole('link').map((link) => link.getBoundingClientRect());
     // Focusing a preset may scroll its frame into view. Compare positions within the frame.
@@ -103,7 +103,7 @@ export const ExploreBothTerrains: StoryObj<typeof meta> = {
       const active = await canvas.findByRole('heading', { name });
       const headings = canvas.getAllByRole('heading', { name: /^(Can-Am Maverick|Sea-Doo)$/ });
       await expect(headings).toHaveLength(1);
-      await expect(active.closest('.lw-caption')).toBe(caption);
+      await expect(active.closest('[data-vehicle-caption]')).toBe(caption);
       await waitFor(() => expect(active).toBeVisible());
       const offer = offers[name];
       const actions = within(caption);

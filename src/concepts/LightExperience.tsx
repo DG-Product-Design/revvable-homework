@@ -3,7 +3,7 @@ import type { LightVariant } from './directions';
 import vehicleSmall from '../../assets/home/sonoran-maverick-768.webp';
 import vehicleLarge from '../../assets/home/sonoran-maverick-1536.webp';
 import field from '../../assets/studies/survey-sheet-field.webp';
-import { Icon } from '../Icons';
+import { Icon } from '../components/Icons';
 import { chandler } from '../home/dealers';
 import { DealerBrand } from '../home/Shared';
 import { SurveySheet } from '../studies/SurveySheet';

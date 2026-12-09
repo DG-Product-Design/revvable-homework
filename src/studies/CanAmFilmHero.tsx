@@ -2,7 +2,7 @@ import film from '../../assets/videos/can-am-hero.mp4';
 import poster from '../../assets/videos/can-am-poster.webp';
 import { DealerBrand } from '../home/Shared';
 import { chandler, type Dealer } from '../home/dealers';
-import { Icon } from '../Icons';
+import { Icon } from '../components/Icons';
 import { useHeroPlayback } from './useHeroPlayback';
 import './can-am-film.css';
 

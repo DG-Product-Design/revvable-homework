@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { DealerHomepage, directions } from '../home/Homepages';
-import { Icon } from '../Icons';
+import { PreviewNavigation } from '../concepts/PreviewNavigation';
 
 const motionStudies = [
   {
@@ -52,10 +52,11 @@ export default function StudyRoute() {
   return (
     <>
       {!preview && (
-        <nav className="concept-switch" aria-label="Study navigation">
-          <Link className="concept-switch__back" to="/experiments">
-            <Icon name="arrow" size={17} /> Component library
-          </Link>
+        <PreviewNavigation
+          label="Study navigation"
+          backTo="/experiments"
+          backLabel="Component library"
+        >
           <label className="ml-auto flex items-center gap-2" htmlFor="study-select">
             Study
             <select
@@ -71,7 +72,7 @@ export default function StudyRoute() {
               ))}
             </select>
           </label>
-        </nav>
+        </PreviewNavigation>
       )}
       <Suspense fallback={<p role="status">Loading {active.name}…</p>}>
         {'Page' in active ? (

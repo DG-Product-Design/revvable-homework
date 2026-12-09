@@ -52,7 +52,8 @@ function Loop({ paused }: { paused: boolean }) {
     <>
       <motion.g opacity={tireOpacity} stroke={rubber}>
         <motion.g
-          style={{ rotate: rotation, transformBox: 'view-box', transformOrigin: '64px 30px' }}
+          className="origin-[64px_30px] [transform-box:view-box]"
+          style={{ rotate: rotation }}
         >
           <circle cx="64" cy="30" r="18" strokeWidth="4" />
           {Array.from({ length: 14 }, (_, i) => (
@@ -90,7 +91,10 @@ function Loop({ paused }: { paused: boolean }) {
 
 export type TireToWaveProps = { paused?: boolean; className?: string };
 
-export function TireToWave({ paused = false, className = 'ct-loader-art' }: TireToWaveProps) {
+export function TireToWave({
+  paused = false,
+  className = 'block h-auto w-[clamp(6rem,10vw,8.75rem)]',
+}: TireToWaveProps) {
   const reducedMotion = useReducedMotion();
   return (
     <svg

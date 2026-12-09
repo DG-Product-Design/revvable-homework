@@ -12,7 +12,6 @@ import {
   type RippleRange,
   type RippleSetting,
 } from './rippleSettings';
-import './survey-sheet-story.css';
 
 interface RippleControl {
   name: string;
@@ -67,10 +66,16 @@ function RippleSlider({ setting, value, unit, onChange }: RippleSliderProps) {
   const id = useId();
   const readout = unit === 's' ? `${value.toFixed(2)} s` : `${value}%`;
   return (
-    <label className="ripple-slider" htmlFor={id}>
+    <label
+      className="grid min-w-0 grid-cols-[1fr_auto] items-baseline gap-x-2 [@media(max-width:28rem)]:gap-x-1"
+      htmlFor={id}
+    >
       {setting.name}
-      <span aria-hidden="true">{readout}</span>
+      <span className="text-[#e1d1b9] tabular-nums" aria-hidden="true">
+        {readout}
+      </span>
       <input
+        className="col-span-full m-0 h-6 w-full min-w-0 cursor-pointer accent-[#efb68e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb68e]"
         id={id}
         aria-label={setting.name}
         type="range"
@@ -93,6 +98,7 @@ function RippleSlider({ setting, value, unit, onChange }: RippleSliderProps) {
 const meta = {
   title: 'Studies/Sonoran Survey Sheet',
   component: SonoranSheetStudy,
+  argTypes: { fillContainer: { table: { disable: true } } },
   parameters: { layout: 'fullscreen', controls: { exclude: controlKeys } },
 } satisfies Meta<typeof SonoranSheetStudy>;
 
@@ -107,10 +113,10 @@ export const MovingMap: Story = {
   render: function FullscreenMap() {
     const [args, updateArgs, resetArgs] = useArgs<SonoranSheetProps>();
     return (
-      <div className="ripple-preview">
-        <fieldset className="ripple-tuning">
+      <div className="flex min-h-svh flex-col">
+        <fieldset className="m-0 flex min-w-0 items-center gap-[clamp(.75rem,2vw,2rem)] border-0 bg-[#293029] px-[clamp(.75rem,5.2vw,6.5rem)] py-2 font-sans text-3.25 leading-1.3 font-semibold text-[#faf9f3] scheme-dark [@media(max-width:28rem)]:gap-2.6 [@media(max-width:28rem)]:text-xs [@media(max-width:28rem)]:leading-1.3">
           <legend className="sr-only">Ripple controls</legend>
-          <div className="ripple-sliders">
+          <div className="grid min-w-0 flex-1 grid-cols-6 items-end gap-x-[clamp(.75rem,2vw,2rem)] gap-y-2 [@media(40rem<width<=75rem)]:grid-cols-3 [@media(max-width:40rem)]:grid-cols-2">
             {controlKeys.map((key) => (
               <RippleSlider
                 key={key}
@@ -121,11 +127,16 @@ export const MovingMap: Story = {
               />
             ))}
           </div>
-          <button type="button" onClick={() => resetArgs(controlKeys)}>
+          <button
+            className="min-h-11 cursor-pointer px-2 underline underline-offset-0.88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb68e] [@media(max-width:28rem)]:px-0.4"
+            type="button"
+            onClick={() => resetArgs(controlKeys)}
+          >
             Reset
           </button>
         </fieldset>
         <SonoranSheetStudy
+          fillContainer
           dealer={args.dealer}
           rippleEllipticity={args.rippleEllipticity}
           rippleTravel={args.rippleTravel}
@@ -148,7 +159,7 @@ export const PaperOnly: Story = {
   name: 'Paper in isolation',
   render: () => (
     <SurveySheet
-      className="min-h-[18rem] h-[78svh]"
+      className="min-h-72 h-[78svh]"
       role="region"
       aria-label="Interactive topographic map"
       texture={field}

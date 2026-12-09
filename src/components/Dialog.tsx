@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from './Icons';
-import { cn } from './lib/cn';
+import { cn } from '../lib/cn';
 
 interface DialogProps {
   title: string;
@@ -41,8 +41,8 @@ export function Dialog({ title, close, children, wide }: DialogProps) {
     >
       <section
         className={cn(
-          'modal-box relative z-[1] max-h-[90dvh] max-w-[29.375rem] overscroll-contain',
-          wide && 'max-w-[49.375rem]',
+          'modal-box relative z-1 max-h-[90dvh] max-w-117.5 overscroll-contain',
+          wide && 'max-w-197.5',
         )}
       >
         <div className="flex items-center justify-between gap-3">

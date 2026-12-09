@@ -127,7 +127,7 @@ export function createPaperRipple(
   space.setAttribute('width', '1');
   space.setAttribute('height', '1');
   space.setAttribute('focusable', 'false');
-  space.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none';
+  space.setAttribute('class', 'pointer-events-none absolute top-0 left-0');
   media.appendChild(space);
 
   let width = 0;

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { TerrainSelector, type TerrainId } from '../home/Terrain';
 import { TerrainMap } from '../home/TerrainMap';
 import type { ControlTheme } from '../studies/control-themes/ControlPair';
-import './experiment-library.css';
+import { cn } from '../lib/cn';
 
 const LandWaterPreview = lazy(() =>
   import('../studies/LandWaterHero').then(({ LandWaterHero }) => ({ default: LandWaterHero })),
@@ -52,18 +52,10 @@ const experiments: Experiment[] = [
     linkText: 'Open Dust / Wake',
   },
   {
-    id: 'atlas',
-    name: 'Trail Atlas',
-    instruction:
-      'Focus the email field to draw its trail line. Try the button with a sample email to see the local preview.',
-    link: controlsStory,
-    linkText: 'Compare control themes',
-  },
-  {
     id: 'gate',
     name: 'Starting Gate',
     instruction:
-      'Press and hold the yellow button to feel its travel into the offset shadow. Release it to run the local preview.',
+      'Try the motorsport typography across the form. Press the yellow button to feel its travel, or use the secondary Cancel action.',
     link: controlsStory,
     linkText: 'Compare control themes',
   },
@@ -71,28 +63,48 @@ const experiments: Experiment[] = [
     id: 'instrument',
     name: 'Instrument Panel',
     instruction:
-      'Focus the field to light up its amber marker. Run the local preview to see the dial around the arrow.',
+      'Focus a field to light its amber marker. Compare the primary availability action with the quieter Cancel button.',
+    link: controlsStory,
+    linkText: 'Compare control themes',
+  },
+  {
+    id: 'atlas',
+    name: 'Trail Atlas',
+    instruction:
+      'Explore the serif typography across the fields. Hover over Check availability to draw its trail, or cancel to reset the form.',
     link: controlsStory,
     linkText: 'Compare control themes',
   },
 ];
 
+const previewHeight =
+  'min-h-[clamp(16rem,28vw,27rem)] [@media(width<=43rem)]:min-h-[clamp(12rem,48vw,16rem)]';
+const previewSurface =
+  'grid place-items-center bg-[#f0f1ea] p-[clamp(1.2rem,2.6vw,2.75rem)] [@media(width<=43rem)]:p-4';
+const studyLink =
+  'link inline-flex min-h-11 items-center gap-1.8 text-sm font-semibold underline-offset-96 [@media(width<=43rem)]:row-start-3 [@media(width<=43rem)]:justify-self-start';
+
 function DialPreview() {
   const [terrain, setTerrain] = useState<TerrainId>('trail');
   return (
-    <div className="experiment-dial">
-      <TerrainSelector value={terrain} onChange={setTerrain} />
+    <div className={cn(previewHeight, previewSurface)}>
+      <TerrainSelector value={terrain} onChange={setTerrain} className="max-w-140" />
     </div>
   );
 }
 
 function DesertPreview() {
   return (
-    <TerrainMap className="experiment-desert">
-      <span className="experiment-desert__title">
+    <TerrainMap
+      className={cn(
+        previewHeight,
+        'flex items-center overflow-hidden px-[6.2%] py-4.4 text-[#292f28]',
+      )}
+    >
+      <span className="text-[clamp(3.5rem,7.4vw,7.5rem)] leading-0.81 font-medium tracking--0.308">
         High
         <br />
-        <i>desert.</i>
+        <i className="font-[Georgia,serif] font-normal">desert.</i>
       </span>
     </TerrainMap>
   );
@@ -106,15 +118,12 @@ function Preview({ experiment }: { experiment: Experiment }) {
     case 'high-desert':
       return <DesertPreview />;
     case 'dust-wake':
-      return (
-        <div className="experiment-split">
-          <LandWaterPreview />
-        </div>
-      );
+      return <LandWaterPreview embedded />;
     default:
       return (
-        <div className="experiment-form">
+        <div className={cn('min-h-[clamp(16rem,28vw,27rem)]', previewSurface)}>
           <ThemeForm
+            embedded
             theme={experiment.id}
             name={experiment.name}
             email={email}
@@ -125,25 +134,35 @@ function Preview({ experiment }: { experiment: Experiment }) {
   }
 }
 
-export default function ExperimentLibrary() {
+function ExperimentSection({
+  items,
+  title,
+  sectionId,
+  parameter,
+}: {
+  items: Experiment[];
+  title: string;
+  sectionId: string;
+  parameter: string;
+}) {
   const [search, setSearch] = useSearchParams();
-  const requested = search.get('study');
+  const requested = search.get(parameter);
   const active = Math.max(
     0,
-    experiments.findIndex(({ id }) => id === requested),
+    items.findIndex(({ id }) => id === requested),
   );
   const prefix = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const experiment = experiments[active];
+  const experiment = items[active];
 
   function selectExperiment(index: number) {
     const next = new URLSearchParams(search);
-    next.set('study', experiments[index].id);
+    next.set(parameter, items[index].id);
     setSearch(next, { replace: true, preventScrollReset: true });
   }
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const last = experiments.length - 1;
+    const last = items.length - 1;
     let next: number;
     switch (event.key) {
       case 'ArrowRight':
@@ -168,14 +187,26 @@ export default function ExperimentLibrary() {
 
   return (
     <section
-      id="experiments"
-      className="experiment-library"
+      id={sectionId}
+      className="mx-auto w-(--hub-width) scroll-mt-5 pt-[clamp(2.25rem,4.5vw,4.75rem)] pb-[clamp(3.5rem,7.5vw,8rem)] font-sans text-[#202320] focus-visible:outline-2 focus-visible:outline-offset-5 focus-visible:outline-current"
       tabIndex={-1}
       aria-labelledby={`${prefix}-title`}
     >
-      <h2 id={`${prefix}-title`}>Component experiments</h2>
-      <div className="experiment-tabs" role="tablist" aria-label="Choose an experiment">
-        {experiments.map(({ id, name }, index) => (
+      <h2
+        id={`${prefix}-title`}
+        className="mb-[clamp(1.25rem,3vw,2.75rem)] text-[clamp(2.25rem,5vw,5.125rem)] leading-0.98 font-medium tracking--0.26"
+      >
+        {title}
+      </h2>
+      <div
+        className={cn(
+          'flex gap-[clamp(.9rem,2.6vw,2.8rem)] overflow-x-auto border-y border-[#d3d5cd] [scrollbar-color:#a0a49b_transparent] scrollbar-thin',
+          '[@media(34rem<width<=43rem)]:gap-5 [@media(width<=34rem)]:grid [@media(width<=34rem)]:grid-cols-3 [@media(width<=34rem)]:gap-x-1.6 [@media(width<=34rem)]:gap-y-0 [@media(width<=34rem)]:overflow-visible',
+        )}
+        role="tablist"
+        aria-label={title}
+      >
+        {items.map(({ id, name }, index) => (
           <button
             key={id}
             id={`${prefix}-tab-${id}`}
@@ -184,6 +215,12 @@ export default function ExperimentLibrary() {
             }}
             type="button"
             role="tab"
+            className={cn(
+              'relative min-h-14 flex-none cursor-pointer px-0.6 py-2.8 text-[clamp(.85rem,1.2vw,1.07rem)] leading-1.2 font-medium text-[#555c54]',
+              'aria-selected:text-[#202320] aria-selected:after:absolute aria-selected:after:inset-x-0 aria-selected:after:bottom-0 aria-selected:after:h-0.75 aria-selected:after:bg-current',
+              'hover:text-[#151815] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current',
+              '[@media(34rem<width<=43rem)]:min-h-12 [@media(width<=34rem)]:min-h-11 [@media(width<=34rem)]:px-0.4 [@media(width<=34rem)]:text-start',
+            )}
             aria-selected={active === index}
             aria-controls={`${prefix}-panel`}
             tabIndex={active === index ? 0 : -1}
@@ -195,28 +232,30 @@ export default function ExperimentLibrary() {
         ))}
       </div>
       <div
-        className="experiment-panel"
+        className="grid grid-cols-[minmax(12rem,.38fr)_minmax(0,1fr)] gap-[clamp(1.5rem,4vw,5rem)] border-b border-[#d3d5cd] py-[clamp(1.25rem,2.7vw,3rem)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current [@media(width<=43rem)]:grid-cols-1 [@media(width<=43rem)]:gap-4"
         id={`${prefix}-panel`}
         role="tabpanel"
         aria-labelledby={`${prefix}-tab-${experiment.id}`}
         tabIndex={0}
       >
-        <div className="experiment-notes">
-          <p>{experiment.instruction}</p>
+        <div className="flex flex-col items-start justify-between gap-4.8 [@media(width<=43rem)]:contents">
+          <p className="max-w-[23ch] text-[clamp(1.15rem,2vw,2.1rem)] leading-tight tracking--0.172 [@media(width<=43rem)]:row-start-1 [@media(width<=43rem)]:max-w-[42ch] [@media(width<=43rem)]:text-4.4">
+            {experiment.instruction}
+          </p>
           {experiment.link === controlsStory ? (
-            <a href={experiment.link}>
+            <a className={studyLink} href={experiment.link}>
               {experiment.linkText} <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <Link to={experiment.link}>
+            <Link className={studyLink} to={experiment.link}>
               {experiment.linkText} <span aria-hidden="true">↗</span>
             </Link>
           )}
         </div>
-        <div className="experiment-stage">
+        <div className="min-w-0 [@media(width<=43rem)]:row-start-2">
           <Suspense
             fallback={
-              <p role="status" className="experiment-loading">
+              <p role="status" className={cn(previewSurface, previewHeight)}>
                 Loading preview…
               </p>
             }
@@ -226,5 +265,24 @@ export default function ExperimentLibrary() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function ExperimentLibrary() {
+  return (
+    <>
+      <ExperimentSection
+        items={experiments.slice(0, 3)}
+        title="Component experiments"
+        sectionId="experiments"
+        parameter="study"
+      />
+      <ExperimentSection
+        items={experiments.slice(3)}
+        title="Typography & themes"
+        sectionId="typography-themes"
+        parameter="theme"
+      />
+    </>
   );
 }

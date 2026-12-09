@@ -1,10 +1,10 @@
 import { lazy, Suspense, useLayoutEffect, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Link, NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { HashRouter, NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import ConceptIndex from './concepts/ConceptIndex';
 import { concepts, type HomepageConcept } from './concepts/directions';
-import { Icon } from './Icons';
-import './concepts/concept-index.css';
+import { PreviewNavigation } from './concepts/PreviewNavigation';
+import { cn } from './lib/cn';
 
 const DarkExperience = lazy(() => import('./concepts/DarkExperience'));
 const LightExperience = lazy(() => import('./concepts/LightExperience'));
@@ -30,30 +30,39 @@ function Experience<Variant extends string>({ concept, Hero }: ExperienceProps<V
   if (!current) return <Navigate to={`/${direction}/${concept.variants[0].id}`} replace />;
 
   return (
-    <div className={`concept-view concept-view--${direction}`}>
-      <nav className="concept-switch" aria-label={`${concept.label} preview`}>
-        <Link className="concept-switch__back" to="/">
-          <Icon name="arrow" size={17} /> All concepts
-        </Link>
-        <span className="concept-switch__name">{concept.label}</span>
-        <div className="concept-switch__variants">
+    <>
+      <PreviewNavigation label={`${concept.label} preview`} backTo="/" backLabel="All concepts">
+        <span className="ml-auto text-[#555d52] [@media(width<=46rem)]:hidden">
+          {concept.label}
+        </span>
+        <div className="flex items-center gap-1.4 [@media(width<=46rem)]:ml-auto [@media(width<=32rem)]:gap-0">
           {concept.variants.map(({ id, label }) => (
-            <NavLink to={`/${direction}/${id}`} key={id}>
+            <NavLink
+              to={`/${direction}/${id}`}
+              key={id}
+              className="inline-flex min-h-11 items-center px-2.4 aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-0.6 aria-[current=page]:underline-offset-1.4 [@media(width<=32rem)]:px-1.28"
+            >
               {label}
             </NavLink>
           ))}
         </div>
-      </nav>
+      </PreviewNavigation>
       <Suspense
         fallback={
-          <div className="concept-loading" role="status">
+          <div
+            className={cn(
+              'grid min-h-[70vh] place-items-center',
+              direction === 'dark' && 'bg-[#141714] text-[#f8f7e9]',
+            )}
+            role="status"
+          >
             Loading {concept.name}…
           </div>
         }
       >
         <Hero key={current.id} variant={current.id} />
       </Suspense>
-    </div>
+    </>
   );
 }
 

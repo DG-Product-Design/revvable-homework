@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { TireToWave, type TireToWaveProps } from './TireToWave';
-import './tire-to-wave-story.css';
+
+const stageButton =
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.2 rounded-full bg-transparent px-3.4 py-1.8 font-sans text-sm leading-1.2 font-medium text-inherit hover:bg-[#264842] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ffd66e]';
+const controlIcon =
+  'size-4.25 fill-none stroke-current stroke-1.6 [stroke-linecap:round] [stroke-linejoin:round]';
 
 type PreviewArgs = TireToWaveProps & { fullscreen: boolean };
 
@@ -30,12 +34,14 @@ function LoaderPreview({
   }, [fullscreen]);
 
   return (
-    <main className="tw-study">
-      <h1>Tire to wave</h1>
+    <main className="min-h-svh bg-[#f4f2e9] p-[clamp(1rem,4vw,4rem)] font-sans text-[#183732]">
+      <h1 className="mx-auto mb-[clamp(1.25rem,3vw,2.75rem)] max-w-320 text-[clamp(2.5rem,6vw,6rem)] leading-0.99 font-semibold tracking--0.26">
+        Tire to wave
+      </h1>
       <dialog
         ref={stage}
         open
-        className="tw-stage"
+        className="group/stage relative mx-auto h-[clamp(20rem,59svh,39rem)] max-h-none w-full max-w-320 place-items-center border-0 bg-[#183732] p-0 text-[#e0f0e9] open:grid backdrop:bg-[#183732] [&:modal]:fixed [&:modal]:inset-0 [&:modal]:m-0 [&:modal]:h-full [&:modal]:max-w-none"
         aria-label="Tire-to-wave loader preview"
         onCancel={(event) => {
           event.preventDefault();
@@ -45,10 +51,10 @@ function LoaderPreview({
         <button
           ref={sizeButton}
           type="button"
-          className="tw-size"
+          className={`${stageButton} absolute top-[clamp(.5rem,2vw,1.75rem)] right-[clamp(.5rem,2vw,1.75rem)]`}
           onClick={() => setFullscreen(!fullscreen)}
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
+          <svg className={controlIcon} viewBox="0 0 20 20" aria-hidden="true">
             <path
               d={
                 fullscreen
@@ -59,9 +65,16 @@ function LoaderPreview({
           </svg>
           {fullscreen ? 'Exit fullscreen' : 'Fullscreen overlay'}
         </button>
-        <TireToWave className="tw-art" paused={paused} />
-        <button type="button" className="tw-playback" onClick={() => setPaused((value) => !value)}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
+        <TireToWave
+          className="block h-auto w-[min(72%,23rem)] group-[:modal]/stage:w-[min(80%,34rem,112svh)]"
+          paused={paused}
+        />
+        <button
+          type="button"
+          className={`${stageButton} absolute bottom-[clamp(.75rem,2vw,1.75rem)] border border-[#65857b] motion-reduce:hidden`}
+          onClick={() => setPaused((value) => !value)}
+        >
+          <svg className={controlIcon} viewBox="0 0 20 20" aria-hidden="true">
             <path d={paused ? 'm6.5 4.5 8 5.5-8 5.5z' : 'M7 4.5v11m6-11v11'} />
           </svg>
           {paused ? 'Resume' : 'Pause'}

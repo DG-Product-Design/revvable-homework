@@ -16,7 +16,7 @@ export function QuestionComposer({ dealer = chandler, initialQuestion = '', onAs
   }
 
   return (
-    <form className="relative flex max-w-[35rem] items-stretch gap-2 font-sans max-[22rem]:flex-wrap" aria-label={`Ask ${dealer.shortName}`} onSubmit={submitQuestion}>
+    <form className="relative flex max-w-140 items-stretch gap-2 font-sans max-[22rem]:flex-wrap" aria-label={`Ask ${dealer.shortName}`} onSubmit={submitQuestion}>
       <label htmlFor={id} className="sr-only">Your question for {dealer.shortName}</label>
       <TextInput className="min-h-12 min-w-0 flex-[1_1_12ch] border-base-content/50 bg-transparent px-4 placeholder:text-base-content/75 max-[22rem]:basis-full" id={id} name="question" type="text" defaultValue={initialQuestion}
         placeholder="Room for two?"/>
@@ -30,7 +30,7 @@ export function GearCounterHero({ dealer = chandler, onAsk }: HeroProps) {
     <section className="bg-base-100 font-sans text-base-content" aria-label="What’s the plan for Saturday?">
       <div className={cn(
         'mx-auto grid w-full',
-        'md:w-[calc(100%-clamp(3rem,8vw,7.5rem))] md:max-w-[77.5rem]',
+        'md:w-[calc(100%-clamp(3rem,8vw,7.5rem))] md:max-w-310',
         'md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] md:items-center',
         'md:gap-[clamp(1.75rem,5vw,5.5rem)] md:py-[clamp(2.75rem,4.5vw,4.4rem)]',
       )}>
@@ -43,7 +43,7 @@ export function GearCounterHero({ dealer = chandler, onAsk }: HeroProps) {
           <InventoryLink className="mt-4 md:mt-5.5" variant="link" href={dealer.inventory.all}>Browse inventory</InventoryLink>
         </div>
         <img
-          className="block aspect-[1.02] h-auto max-h-[600px] w-full min-w-0 object-cover object-[48%_58%] md:aspect-[1.03] md:max-h-none"
+          className="block aspect-[1.02] h-auto max-h-150 w-full min-w-0 object-cover object-[48%_58%] md:aspect-[1.03] md:max-h-none"
           src={counterPhoto} alt="Two people lean over a trail map at a workbench beside a side-by-side."
           width="1536" height="1024" fetchPriority="high"
         />

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Icon } from '../Icons';
-import { DealerBrand } from '../home/Shared';
+import { Icon } from '../components/Icons';
+import { cn } from '../lib/cn';
+import { SheetInventoryLink, SheetStudyFrame } from './SonoranSheetStudy';
 import { chandler, type Dealer } from '../home/dealers';
 import vehicle from '../../assets/home/sonoran-maverick-768.webp';
 import posterUrl from '../../assets/studies/survey-sheet-poster.webp';
 import filmUrl from '../../assets/studies/survey-sheet-wave.mp4';
-import './survey-sheet.css';
-import './resting-sheet.css';
 
 type PaperPhase = 'static' | 'ready' | 'scrubbing' | 'playing' | 'loading';
 
@@ -26,6 +25,8 @@ interface RestingPaperProps {
   poster?: string;
   src?: string;
   children?: ReactNode;
+  fit?: 'standalone' | 'fill';
+  replayClassName?: string;
 }
 
 interface DataSaverConnection extends EventTarget {
@@ -35,7 +36,13 @@ interface DataSaverConnection extends EventTarget {
 const controls =
   'a, button, input, select, textarea, label, summary, [contenteditable], [role], [tabindex]';
 
-export function RestingPaper({ poster = posterUrl, src = filmUrl, children }: RestingPaperProps) {
+export function RestingPaper({
+  poster = posterUrl,
+  src = filmUrl,
+  children,
+  fit = 'standalone',
+  replayClassName,
+}: RestingPaperProps) {
   const posterRef = useRef<HTMLImageElement>(null);
   const filmRef = useRef<HTMLVideoElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
@@ -351,13 +358,35 @@ export function RestingPaper({ poster = posterUrl, src = filmUrl, children }: Re
   }, [poster, src]);
 
   return (
-    <div className="resting-hero">
-      <div className="resting-media" aria-hidden="true">
-        <img ref={posterRef} className="resting-poster" src={poster} alt="" draggable="false" />
+    <div
+      className={cn(
+        'isolate flex items-center bg-[#f3f1ea]',
+        fit === 'fill'
+          ? 'absolute inset-0'
+          : 'relative min-h-[clamp(30rem,min(49vw,76svh),56rem)] [@media(max-width:44rem)]:min-h-[clamp(29rem,69svh,39rem)] [@media(max-width:44rem)]:items-start [@media(max-width:44rem)]:[--sheet-position:61%_50%]',
+      )}
+    >
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
+          fit === 'standalone' &&
+            '[@media(max-width:44rem)]:after:absolute [@media(max-width:44rem)]:after:inset-0 [@media(max-width:44rem)]:after:bg-[linear-gradient(145deg,rgb(246_245_237/.86),transparent_55%)]',
+        )}
+        aria-hidden="true"
+      >
+        <img
+          ref={posterRef}
+          className="absolute inset-0 block size-full object-cover object-(--sheet-position,50%_50%)"
+          src={poster}
+          alt=""
+          draggable="false"
+        />
         <video
           ref={filmRef}
-          className="resting-film"
-          style={{ opacity: phase === 'playing' || phase === 'scrubbing' ? 1 : 0 }}
+          className={cn(
+            'absolute inset-0 block size-full object-cover object-(--sheet-position,50%_50%)',
+            phase === 'playing' || phase === 'scrubbing' ? 'opacity-100' : 'opacity-0',
+          )}
           muted
           playsInline
           preload="none"
@@ -368,7 +397,10 @@ export function RestingPaper({ poster = posterUrl, src = filmUrl, children }: Re
       {phase !== 'static' && (
         <button
           ref={replay}
-          className="resting-replay"
+          className={cn(
+            'absolute right-(--sheet-gutter,1.25rem) bottom-[clamp(1.25rem,2.8vw,3rem)] inline-flex min-h-11 cursor-grab touch-none items-center justify-center gap-2.6 rounded-8 border border-[#2b3228]/32 bg-[#faf9f3] px-4 py-2.6 font-sans text-3.36 leading-1.2 font-semibold text-[#273027] select-none hover:border-current active:cursor-grabbing',
+            replayClassName,
+          )}
           type="button"
           title="Drag to lift, or click to flick the map"
         >
@@ -394,41 +426,38 @@ export function RestingPaper({ poster = posterUrl, src = filmUrl, children }: Re
 
 export function RestingSheetStudy({ dealer = chandler }: { dealer?: Dealer }) {
   return (
-    <div className="sonoran-sheet-study">
-      <header className="survey-masthead">
-        <DealerBrand dealer={dealer} />
-        <nav aria-label="Dealership">
-          <a href={dealer.inventory.all}>Inventory</a>
-          <a href={dealer.service}>Service</a>
-        </nav>
-      </header>
-      <main>
-        <RestingPaper poster={posterUrl} src={filmUrl}>
-          <div className="resting-title">
-            <h1>
-              Sonoran
-              <br />
-              Survey
-            </h1>
-            <a className="survey-inventory" href={dealer.inventory.sideBySides}>
-              Shop side-by-sides <Icon name="arrow" size={18} />
-            </a>
-          </div>
-        </RestingPaper>
-        <a
-          className="resting-feature"
-          href={`${dealer.inventory.sideBySides}&customSearch=Maverick+R+MAX`}
-        >
-          <img src={vehicle} width="768" height="401" alt="" />
-          <div>
-            <p>Featured side-by-side</p>
-            <h2>Can-Am Maverick R MAX</h2>
-          </div>
-          <span className="resting-model-link">
-            Explore model <Icon name="arrow" size={18} />
-          </span>
-        </a>
-      </main>
-    </div>
+    <SheetStudyFrame dealer={dealer}>
+      <RestingPaper poster={posterUrl} src={filmUrl}>
+        <div className="pointer-events-none ms-(--sheet-gutter) py-14 [@media(max-width:44rem)]:py-11">
+          <h1 className="mb-[clamp(1.5rem,2.8vw,3rem)] -ml-0.22 font-spectral text-[clamp(5.4rem,9.6vw,11.5rem)] leading-0.8 font-normal tracking--0.312 [@media(max-width:44rem)]:text-[clamp(4.8rem,14.8vw,6.5rem)]">
+            Sonoran
+            <br />
+            Survey
+          </h1>
+          <SheetInventoryLink dealer={dealer} />
+        </div>
+      </RestingPaper>
+      <a
+        className="group flex min-h-32 items-center gap-[clamp(1.1rem,2.9vw,3.6rem)] border-y border-[#d9d9ce] px-(--sheet-gutter) py-4 text-inherit no-underline [@media(max-width:44rem)]:min-h-25.6 [@media(max-width:30rem)]:gap-3.4"
+        href={`${dealer.inventory.sideBySides}&customSearch=Maverick+R+MAX`}
+      >
+        <img
+          className="h-auto w-[clamp(7rem,14vw,13rem)] [@media(max-width:44rem)]:w-[clamp(5.6rem,19vw,8rem)]"
+          src={vehicle}
+          width="768"
+          height="401"
+          alt=""
+        />
+        <div>
+          <p className="mb-0.88 text-3.2 text-[#535c50]">Featured side-by-side</p>
+          <h2 className="font-spectral text-[clamp(1.2rem,2vw,2.4rem)] leading-1.12 font-normal tracking--0.18 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-0.52">
+            Can-Am Maverick R MAX
+          </h2>
+        </div>
+        <span className="ml-auto flex items-center gap-2.4 text-3.44 font-[650] whitespace-nowrap [@media(max-width:30rem)]:gap-0 [@media(max-width:30rem)]:text-0">
+          Explore model <Icon name="arrow" size={18} />
+        </span>
+      </a>
+    </SheetStudyFrame>
   );
 }

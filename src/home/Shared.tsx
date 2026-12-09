@@ -2,8 +2,8 @@
 /* eslint jsx-a11y/label-has-associated-control: ["error", { "assert": "both", "controlComponents": ["TextInput"] }] */
 import { useId, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import { Icon } from '../Icons';
-import { Dialog } from '../Dialog';
+import { Icon } from '../components/Icons';
+import { Dialog } from '../components/Dialog';
 import { cn } from '../lib/cn';
 import { chandler } from './dealers';
 import type { Dealer } from './dealers';
@@ -97,7 +97,7 @@ export function DealerNavigation({ dealer = chandler, onContact }: NavigationPro
 
 export function DealershipHeader({ dealer = chandler, onSearch, onContact }: HeaderProps) {
   return <header className="border-b border-base-300 bg-[#fffefa] text-base-content">
-    <div className="navbar mx-auto grid min-h-0 max-w-[90rem] grid-cols-[1fr_auto] grid-rows-[3.5rem_auto] gap-x-3 px-[clamp(1rem,4vw,4.5rem)] py-0 md:flex md:min-h-20 md:gap-x-[clamp(1.5rem,4vw,4.5rem)]">
+    <div className="navbar mx-auto grid min-h-0 max-w-360 grid-cols-[1fr_auto] grid-rows-[3.5rem_auto] gap-x-3 px-[clamp(1rem,4vw,4.5rem)] py-0 md:flex md:min-h-20 md:gap-x-[clamp(1.5rem,4vw,4.5rem)]">
       <DealerBrand dealer={dealer}/>
       <DealerNavigation dealer={dealer} onContact={onContact}/>
       <button type="button" className={cn(navAction, 'col-start-2 row-start-1 justify-self-end gap-2')} onClick={onSearch}><Icon name="search" size={19}/>Search</button>
@@ -133,7 +133,7 @@ export function HomeShell({ dealer = chandler, children }: HomeShellProps) {
   const content = useRef<HTMLElement>(null);
   function ask(question = '') { setPanel({kind:'question', question}); }
   return <div className="min-h-screen bg-base-100 text-base-content">
-    <a className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-10 focus:bg-white focus:p-3" href="#home-content" onClick={event => {
+    <a className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-10 focus:bg-white focus:p-3" href="#home-content" onClick={event => {
       event.preventDefault();
       content.current?.focus({ preventScroll: true });
       content.current?.scrollIntoView();
