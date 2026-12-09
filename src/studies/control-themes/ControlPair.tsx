@@ -56,33 +56,33 @@ const themeStyles = {
     panel: 'bg-[#f2edde] text-[#253b2c] [--control-focus:#aa4428]',
     heading:
       'font-spectral text-[clamp(1.8rem,3.8vw,3.85rem)] leading-none font-normal tracking-[-.075em]',
-    label: 'font-plex text-3.04 font-semibold',
+    label: 'font-plex text-[0.76rem] font-semibold',
     well: '',
     input:
-      'rounded-none border-0 border-b border-[#758073] bg-transparent ps-0 pe-8.8 font-spectral text-4.52 font-normal',
+      'rounded-none border-0 border-b border-[#758073] bg-transparent ps-0 pe-[2.2rem] font-spectral text-[1.13rem] font-normal',
     button: 'w-auto bg-transparent',
-    face: 'pt-0.6 pe-2.8 pb-2.4 font-spectral text-5.56 font-normal group-active/action:translate-y-0.5',
+    face: 'pt-[0.15rem] pe-[0.7rem] pb-[0.6rem] font-spectral text-[1.39rem] font-normal group-active/action:translate-y-0.5',
   },
   gate: {
     panel: 'bg-[#e5e6de] text-[#1c201e] [--control-focus:#173dc1]',
     heading:
       'font-barlow text-[clamp(1.8rem,4.1vw,4rem)] leading-[.94] font-extrabold tracking-[-.025em] uppercase italic',
-    label: 'text-3.2 font-[750]',
-    well: 'after:pointer-events-none after:absolute after:inset-y-1.25 after:left-1 after:w-1.25 after:scale-y-[.28] after:bg-[#ecc519] after:transition-transform after:duration-130 after:ease-out focus-within:after:scale-y-100 motion-reduce:after:transition-none',
-    input: 'rounded-none border-2 border-[#1d211d] bg-[#fafbf5] ps-4.4 pe-3.2',
+    label: 'text-[0.8rem] font-[750]',
+    well: 'after:pointer-events-none after:absolute after:inset-y-[5px] after:left-1 after:w-[5px] after:scale-y-[.28] after:bg-[#ecc519] after:transition-transform after:duration-[130ms] after:ease-out focus-within:after:scale-y-100 motion-reduce:after:transition-none',
+    input: 'rounded-none border-2 border-[#1d211d] bg-[#fafbf5] ps-[1.1rem] pe-[0.8rem]',
     button: 'w-full rounded-px bg-[#1c201e]',
-    face: '-translate-x-0.75 -translate-y-0.75 border-2 border-[#1c201e] bg-[#ffdc35] font-barlow text-5.12 leading-0.94 font-extrabold tracking-[-.025em] uppercase italic transition-transform duration-140 ease-[cubic-bezier(.2,.75,.2,1)] group-focus-visible/action:-translate-x-1.25 group-focus-visible/action:-translate-y-1.25 group-active/action:translate-x-0 group-active/action:translate-y-0 motion-reduce:transition-none',
+    face: '-translate-x-[3px] -translate-y-[3px] border-2 border-[#1c201e] bg-[#ffdc35] font-barlow text-[1.28rem] leading-[0.94] font-extrabold tracking-[-.025em] uppercase italic transition-transform duration-[140ms] ease-[cubic-bezier(.2,.75,.2,1)] group-focus-visible/action:-translate-x-[5px] group-focus-visible/action:-translate-y-[5px] group-active/action:translate-x-0 group-active/action:translate-y-0 motion-reduce:transition-none',
   },
   instrument: {
     panel: 'bg-[#252c2c] text-[#f4f7f3] [--control-focus:#ffcb76]',
     heading:
       'font-display text-[clamp(1.5rem,3.4vw,3.4rem)] leading-[.99] font-bold tracking-[-.05em]',
-    label: 'text-3.2 font-semibold text-[#e8bd7c]',
-    well: 'after:pointer-events-none after:absolute after:top-1/2 after:left-1.5 after:h-3.75 after:w-0.5 after:-translate-y-1/2 after:scale-y-[.28] after:bg-[#ffbe5d] after:transition-transform after:duration-120 after:ease-[ease] focus-within:after:scale-y-100 motion-reduce:after:transition-none',
+    label: 'text-[0.8rem] font-semibold text-[#e8bd7c]',
+    well: 'after:pointer-events-none after:absolute after:top-1/2 after:left-1.5 after:h-[15px] after:w-0.5 after:-translate-y-1/2 after:scale-y-[.28] after:bg-[#ffbe5d] after:transition-transform after:duration-[120ms] after:ease-[ease] focus-within:after:scale-y-100 motion-reduce:after:transition-none',
     input:
-      'rounded-3 border border-[#7b8784] bg-[#151b1c] ps-4 pe-3.2 font-plex text-3.72 font-medium tabular-nums',
+      'rounded-[3px] border border-[#7b8784] bg-[#151b1c] ps-4 pe-[0.8rem] font-plex text-[0.93rem] font-medium tabular-nums',
     button: 'w-full bg-transparent',
-    face: 'justify-between rounded-3 border border-[#88928d] bg-[#38403f] ps-5 pe-1.6 font-display font-bold',
+    face: 'justify-between rounded-[3px] border border-[#88928d] bg-[#38403f] ps-[0.9rem] pe-[0.4rem] font-display font-bold',
   },
 } as const;
 type AvailabilityStatus = 'idle' | 'checking' | 'complete';
@@ -167,7 +167,7 @@ export function ControlPair({
   return (
     <form
       className={cn(
-        'grid min-w-0 gap-5.4 font-sans',
+        'grid min-w-0 gap-[1.35rem] font-sans',
         style.panel,
         embedded
           ? 'w-[min(100%,29rem)] p-[clamp(1.4rem,3vw,3.4rem)]'
@@ -183,14 +183,14 @@ export function ControlPair({
         {fields.map((field) => (
           <div className="min-w-0" key={field.key}>
             {/* eslint-disable-next-line jsx-a11y/label-has-associated-control -- TextInput forwards the generated field ID. */}
-            <label className={cn('mb-1.75 block', style.label)} htmlFor={`${id}-${field.key}`}>
+            <label className={cn('mb-[0.35rem] block', style.label)} htmlFor={`${id}-${field.key}`}>
               {field.label}
             </label>
             <div className={cn('group/field relative', style.well)}>
               <TextInput
                 type={field.type}
                 className={cn(
-                  'block h-11.5 w-full min-w-0 py-0 text-inherit shadow-none outline-offset-3 placeholder:text-inherit placeholder:opacity-76 hover:not-focus:border-current focus:outline-2 focus:outline-offset-4 focus:outline-(--control-focus)',
+                  'block h-[46px] w-full min-w-0 py-0 text-inherit shadow-none outline-offset-3 placeholder:text-inherit placeholder:opacity-76 hover:not-focus:border-current focus:outline-2 focus:outline-offset-4 focus:outline-(--control-focus)',
                   style.input,
                   'leading-[inherit]',
                 )}
@@ -212,12 +212,12 @@ export function ControlPair({
           type="button"
           onClick={cancel}
           className={cn(
-            'min-h-11.5 cursor-pointer px-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--control-focus)',
-            theme === 'atlas' && 'border-b border-current font-spectral text-4.8',
+            'min-h-[46px] cursor-pointer px-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--control-focus)',
+            theme === 'atlas' && 'border-b border-current font-spectral text-[1.2rem]',
             theme === 'gate' &&
-              'border-2 border-current font-barlow text-5.12 font-extrabold uppercase italic hover:bg-black/5',
+              'border-2 border-current font-barlow text-[1.28rem] font-extrabold uppercase italic hover:bg-black/5',
             theme === 'instrument' &&
-              'rounded-3 border border-[#7b8784] font-display font-semibold hover:bg-white/5',
+              'rounded-[3px] border border-[#7b8784] font-display font-semibold hover:bg-white/5',
           )}
         >
           Cancel
@@ -225,7 +225,7 @@ export function ControlPair({
         <ActionButton
           type="submit"
           className={cn(
-            'group/action relative inline-grid h-auto min-h-11.5 max-w-56 touch-manipulation grid-cols-1 border-0 p-0 text-base font-normal text-inherit shadow-none text-shadow-none transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--control-focus) aria-disabled:cursor-progress',
+            'group/action relative inline-grid h-auto min-h-[46px] max-w-56 touch-manipulation grid-cols-1 border-0 p-0 text-base font-normal text-inherit shadow-none text-shadow-none transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--control-focus) aria-disabled:cursor-progress',
             style.button,
             'flex-1 leading-[inherit]',
           )}
@@ -234,11 +234,11 @@ export function ControlPair({
         >
           <span
             className={cn(
-              'relative isolate flex min-h-11.5 w-full items-center justify-center gap-2.6 pr-5',
+              'relative isolate flex min-h-[46px] w-full items-center justify-center gap-[0.65rem] pr-5',
               style.face,
               theme === 'gate' &&
                 status !== 'checking' &&
-                'group-hover/action:not-group-active/action:-translate-x-1.25 group-hover/action:not-group-active/action:-translate-y-1.25',
+                'group-hover/action:not-group-active/action:-translate-x-[5px] group-hover/action:not-group-active/action:-translate-y-[5px]',
             )}
           >
             <span className="relative">{label}</span>

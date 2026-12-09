@@ -398,7 +398,7 @@ export function RestingPaper({
         <button
           ref={replay}
           className={cn(
-            'absolute right-(--sheet-gutter,1.25rem) bottom-[clamp(1.25rem,2.8vw,3rem)] inline-flex min-h-11 cursor-grab touch-none items-center justify-center gap-2.6 rounded-8 border border-[#2b3228]/32 bg-[#faf9f3] px-4 py-2.6 font-sans text-3.36 leading-1.2 font-semibold text-[#273027] select-none hover:border-current active:cursor-grabbing',
+            'absolute right-(--sheet-gutter,1.25rem) bottom-[clamp(1.25rem,2.8vw,3rem)] inline-flex min-h-11 cursor-grab touch-none items-center justify-center gap-[0.65rem] rounded-[8px] border border-[#2b3228]/32 bg-[#faf9f3] px-4 py-[0.65rem] font-sans text-[0.84rem] leading-[1.2] font-semibold text-[#273027] select-none hover:border-current active:cursor-grabbing',
             replayClassName,
           )}
           type="button"
@@ -429,7 +429,7 @@ export function RestingSheetStudy({ dealer = chandler }: { dealer?: Dealer }) {
     <SheetStudyFrame dealer={dealer}>
       <RestingPaper poster={posterUrl} src={filmUrl}>
         <div className="pointer-events-none ms-(--sheet-gutter) py-14 [@media(max-width:44rem)]:py-11">
-          <h1 className="mb-[clamp(1.5rem,2.8vw,3rem)] -ml-0.22 font-spectral text-[clamp(5.4rem,9.6vw,11.5rem)] leading-0.8 font-normal tracking--0.312 [@media(max-width:44rem)]:text-[clamp(4.8rem,14.8vw,6.5rem)]">
+          <h1 className="mb-[clamp(1.5rem,2.8vw,3rem)] -ml-[0.055em] font-spectral text-[clamp(5.4rem,9.6vw,11.5rem)] leading-[0.8] font-normal tracking-[-0.078em] [@media(max-width:44rem)]:text-[clamp(4.8rem,14.8vw,6.5rem)]">
             Sonoran
             <br />
             Survey
@@ -438,7 +438,7 @@ export function RestingSheetStudy({ dealer = chandler }: { dealer?: Dealer }) {
         </div>
       </RestingPaper>
       <a
-        className="group flex min-h-32 items-center gap-[clamp(1.1rem,2.9vw,3.6rem)] border-y border-[#d9d9ce] px-(--sheet-gutter) py-4 text-inherit no-underline [@media(max-width:44rem)]:min-h-25.6 [@media(max-width:30rem)]:gap-3.4"
+        className="group flex min-h-32 items-center gap-[clamp(1.1rem,2.9vw,3.6rem)] border-y border-[#d9d9ce] px-(--sheet-gutter) py-4 text-inherit no-underline [@media(max-width:44rem)]:min-h-[6.4rem] [@media(max-width:30rem)]:gap-[0.85rem]"
         href={`${dealer.inventory.sideBySides}&customSearch=Maverick+R+MAX`}
       >
         <img
@@ -449,12 +449,12 @@ export function RestingSheetStudy({ dealer = chandler }: { dealer?: Dealer }) {
           alt=""
         />
         <div>
-          <p className="mb-0.88 text-3.2 text-[#535c50]">Featured side-by-side</p>
-          <h2 className="font-spectral text-[clamp(1.2rem,2vw,2.4rem)] leading-1.12 font-normal tracking--0.18 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-0.52">
+          <p className="mb-[0.22rem] text-[0.8rem] text-[#535c50]">Featured side-by-side</p>
+          <h2 className="font-spectral text-[clamp(1.2rem,2vw,2.4rem)] leading-[1.12] font-normal tracking-[-0.045em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[0.13em]">
             Can-Am Maverick R MAX
           </h2>
         </div>
-        <span className="ml-auto flex items-center gap-2.4 text-3.44 font-[650] whitespace-nowrap [@media(max-width:30rem)]:gap-0 [@media(max-width:30rem)]:text-0">
+        <span className="ml-auto flex items-center gap-[0.6rem] text-[0.86rem] font-[650] whitespace-nowrap [@media(max-width:30rem)]:gap-0 [@media(max-width:30rem)]:text-[0]">
           Explore model <Icon name="arrow" size={18} />
         </span>
       </a>

@@ -4,7 +4,7 @@ import { useArgs } from 'storybook/preview-api';
 import { TireToWave, type TireToWaveProps } from './TireToWave';
 
 const stageButton =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.2 rounded-full bg-transparent px-3.4 py-1.8 font-sans text-sm leading-1.2 font-medium text-inherit hover:bg-[#264842] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ffd66e]';
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-[0.55rem] rounded-full bg-transparent px-[0.85rem] py-[0.45rem] font-sans text-sm leading-[1.2] font-medium text-inherit hover:bg-[#264842] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ffd66e]';
 const controlIcon =
   'size-4.25 fill-none stroke-current stroke-1.6 [stroke-linecap:round] [stroke-linejoin:round]';
 
@@ -35,7 +35,7 @@ function LoaderPreview({
 
   return (
     <main className="min-h-svh bg-[#f4f2e9] p-[clamp(1rem,4vw,4rem)] font-sans text-[#183732]">
-      <h1 className="mx-auto mb-[clamp(1.25rem,3vw,2.75rem)] max-w-320 text-[clamp(2.5rem,6vw,6rem)] leading-0.99 font-semibold tracking--0.26">
+      <h1 className="mx-auto mb-[clamp(1.25rem,3vw,2.75rem)] max-w-320 text-[clamp(2.5rem,6vw,6rem)] leading-[0.99] font-semibold tracking-[-0.065em]">
         Tire to wave
       </h1>
       <dialog

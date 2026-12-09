@@ -35,12 +35,12 @@ function Experience<Variant extends string>({ concept, Hero }: ExperienceProps<V
         <span className="ml-auto text-[#555d52] [@media(width<=46rem)]:hidden">
           {concept.label}
         </span>
-        <div className="flex items-center gap-1.4 [@media(width<=46rem)]:ml-auto [@media(width<=32rem)]:gap-0">
+        <div className="flex items-center gap-[0.35rem] [@media(width<=46rem)]:ml-auto [@media(width<=32rem)]:gap-0">
           {concept.variants.map(({ id, label }) => (
             <NavLink
               to={`/${direction}/${id}`}
               key={id}
-              className="inline-flex min-h-11 items-center px-2.4 aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-0.6 aria-[current=page]:underline-offset-1.4 [@media(width<=32rem)]:px-1.28"
+              className="inline-flex min-h-11 items-center px-[0.6rem] aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-[0.15em] aria-[current=page]:underline-offset-[0.35em] [@media(width<=32rem)]:px-[0.32rem]"
             >
               {label}
             </NavLink>
