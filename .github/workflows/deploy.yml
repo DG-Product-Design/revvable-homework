@@ -72,7 +72,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: [typecheck, lint, build]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/v1-build')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
