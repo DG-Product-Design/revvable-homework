@@ -13,32 +13,34 @@ React Router gives each option a shareable URL. Open `/#/dark/copper`, `/#/dark/
 
 Use Node 22.12 or later and run `npm ci`. Start Vite with `npm run dev` and open `/` for the concept index. Run `npm run storybook` in another terminal to browse the components on port 6006.
 
-The standalone studies are also available for working on individual ideas.
+Run `npm run typecheck` to check the app, stories and build configuration with strict TypeScript. Run `npm run lint` to check the source with ESLint.
 
-| Entry | View |
+All studies share one HTML entry point and React Router. Open a study from the component library, then use the study selector to switch without reloading the app. Add `?preview` to a study route to hide the study navigation.
+
+| Study route | View |
 | --- | --- |
-| `ride-journal.html` | Desert photography and a question about riding together |
-| `gear-counter.html` | A rider-written question for the store |
-| `terrain-dial.html` | Trail, street, and water inventory with contextual inquiries |
-| `sonoran-survey.html` | Side-by-sides on a light topographic map |
-| `survey-sheet.html` | Fullscreen map. Move beside the Maverick’s front tire to lift the contours under the pointer |
-| `survey-sheet-surface.html` | Map on a surface. Lift a printed sheet and watch a fold roll across the tabletop |
-| `copper-relief.html` | A looping Blender background. Copper contour lines rise into mountains as a dashed trail winds across the map |
-| `can-am-film.html` | Can-Am in motion. A film-led dealer hero featuring the original Can-Am reel and a link to Can-Am inventory |
-| `land-water.html` | Dust / Wake, a standalone hero with a draggable split between desert and watercraft photography |
+| `/#/studies/ride-journal` | Desert photography and a question about riding together |
+| `/#/studies/gear-counter` | A rider-written question for the store |
+| `/#/studies/terrain-dial` | Trail, street, and water inventory with contextual inquiries |
+| `/#/studies/sonoran-survey` | Side-by-sides on a light topographic map |
+| `/#/studies/survey-sheet` | Fullscreen map. Move beside the Maverick’s front tire to lift the contours under the pointer |
+| `/#/studies/survey-sheet-surface` | Map on a surface. Lift a printed sheet and watch a fold roll across the tabletop |
+| `/#/studies/copper-relief` | A looping Blender background. Copper contour lines rise into mountains as a dashed trail winds across the map |
+| `/#/studies/can-am-film` | Can-Am in motion. A film-led dealer hero featuring the original Can-Am reel and a link to Can-Am inventory |
+| `/#/studies/land-water` | Dust / Wake, a hero with a draggable split between desert and watercraft photography |
 
 ## Component library
 
-The index includes a live terrain dial, the High desert terrain map, Dust / Wake, and three control experiments: Trail Atlas, Starting Gate and Instrument Panel. The corresponding studies are also available in Storybook.
+The index includes a live terrain dial, the High desert terrain map, Dust / Wake, and three control experiments: Trail Atlas, Starting Gate and Instrument Panel. Open `/#/experiments?study=dust-wake` for the slider with its vehicle offers. The corresponding studies are also available in Storybook.
 
-The fullscreen map and its Storybook Reset button use the `shortTravel` preset. To restore the previous tuning, change `fullscreenRippleDefaults` to `fullscreenRipplePresets.original` in [rippleSettings.js](src/studies/rippleSettings.js). Both presets retain all six slider values.
+The fullscreen map and its Storybook Reset button use the `shortTravel` preset. To restore the previous tuning, change `fullscreenRippleDefaults` to `fullscreenRipplePresets.original` in [rippleSettings.ts](src/studies/rippleSettings.ts). Both presets retain all six slider values.
 
-`src/home/dealers.js` supplies the Chandler identity and store-specific URLs. The two routed experiences live in `src/concepts/`. Earlier homepage studies use `HomeShell` for the header, inventory search and editable inquiry dialog.
+`src/home/dealers.ts` supplies the Chandler identity and store-specific URLs. The two routed experiences live in `src/concepts/`. Earlier homepage studies use `HomeShell` for the header, inventory search and editable inquiry dialog.
 
-The Vite entries and Storybook both load the Chandler daisyUI theme in `src/theme.css`. Use daisyUI components for controls and Tailwind utilities for layout and responsive states. Reusable components merge variants and caller overrides with `cn()` from `src/lib/cn.js`, which combines `clsx` and `tailwind-merge`.
+The app and Storybook both load the Chandler daisyUI theme in `src/theme.css`. Use daisyUI components for controls and Tailwind utilities for layout and responsive states. Reusable components merge variants and caller overrides with `cn()` from `src/lib/cn.ts`, which combines `clsx` and `tailwind-merge`.
 
 Inventory and search links go to the dealer’s site. The inquiry flow previews an editable draft that can be copied. The photography was generated for the concepts.
 
 ## Static build
 
-Run `npm run build:site` to build all HTML demos and Storybook into `dist/`. Serve that directory over HTTP, for example with `npm run preview`, then open `/index.html`. Storybook is available at `/storybook/`. The relative asset paths support a repository subpath on GitHub Pages.
+Run `npm run build:site` to build the single-page app and Storybook into `dist/`. Serve that directory over HTTP, for example with `npm run preview`, then open `/index.html`. Storybook is available at `/storybook/`. The relative asset paths support a repository subpath on GitHub Pages.

@@ -10,10 +10,9 @@
     "moduleDetection": "force",
     "noEmit": true,
     "strict": true,
-    "allowJs": true,
-    "checkJs": false,
+    "types": ["node", "vite/client"],
     "noUncheckedSideEffectImports": true,
     "isolatedModules": true
   },
-  "include": ["vite.config.js", ".storybook/**/*.js"]
+  "include": ["vite.config.ts", ".storybook/**/*.ts"]
 }
