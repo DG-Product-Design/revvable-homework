@@ -1,0 +1,25 @@
+/* The irregular edge is part of the illustrated terrain dial. */
+.tr-brush-underline::after {
+  content: "";
+  display: block;
+  width: 98%;
+  height: .15em;
+  margin: .07em 0 0 .05em;
+  background: var(--color-primary);
+  clip-path: polygon(0 73%, 7% 44%, 19% 27%, 38% 11%, 58% 4%, 78% 15%, 95% 44%, 100% 62%, 84% 47%, 69% 45%, 46% 54%, 27% 72%, 1% 100%);
+}
+
+/* Each label follows a sector of the arch and selects its native radio. */
+.tr-hit-trail { clip-path: polygon(1% 93%, 2% 76%, 5% 61%, 9% 47%, 15% 33%, 22% 22%, 30% 14%, 50% 93%); }
+.tr-hit-street { clip-path: polygon(30% 14%, 36% 9%, 43% 6%, 50% 5%, 57% 6%, 64% 9%, 70% 14%, 50% 93%); }
+.tr-hit-water { clip-path: polygon(70% 14%, 78% 22%, 85% 33%, 91% 47%, 95% 61%, 98% 76%, 99% 93%, 50% 93%); }
+
+/* Short tick marks mark the boundaries between terrain labels. */
+.tr-choice + .tr-choice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 55%;
+  background: color-mix(in srgb, var(--color-secondary) 37%, transparent);
+}

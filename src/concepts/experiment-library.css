@@ -1,0 +1,148 @@
+.experiment-library {
+  width: var(--hub-width, min(96rem, calc(100% - 2rem)));
+  margin-inline: auto;
+  padding-block: clamp(2.25rem, 4.5vw, 4.75rem) clamp(3.5rem, 7.5vw, 8rem);
+  color: #202320;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  scroll-margin-top: 1.25rem;
+}
+
+.experiment-library:focus-visible { outline: 2px solid #202320; outline-offset: 5px; }
+
+.experiment-library > h2 {
+  margin: 0 0 clamp(1.25rem, 3vw, 2.75rem);
+  font: 500 clamp(2.25rem, 5vw, 5.125rem)/.98 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.065em;
+}
+
+.experiment-tabs {
+  display: flex;
+  gap: clamp(.9rem, 2.6vw, 2.8rem);
+  overflow-x: auto;
+  border-block: 1px solid #d3d5cd;
+  scrollbar-width: thin;
+  scrollbar-color: #a0a49b transparent;
+}
+
+.experiment-tabs button {
+  position: relative;
+  flex: none;
+  min-height: 3.5rem;
+  padding: .7rem .15rem;
+  background: transparent;
+  color: #555c54;
+  font: 500 clamp(.85rem, 1.2vw, 1.07rem)/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.experiment-tabs button[aria-selected="true"] { color: #202320; }
+.experiment-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: currentColor;
+  content: "";
+}
+.experiment-tabs button:hover { color: #151815; }
+.experiment-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.experiment-panel {
+  display: grid;
+  grid-template-columns: minmax(12rem, .38fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: stretch;
+  padding-block: clamp(1.25rem, 2.7vw, 3rem);
+  border-bottom: 1px solid #d3d5cd;
+}
+.experiment-panel:focus-visible { outline: 2px solid #202320; outline-offset: 4px; }
+.experiment-notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+.experiment-notes p {
+  max-width: 23ch;
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 2.1rem);
+  line-height: 1.21;
+  letter-spacing: -.043em;
+}
+.experiment-notes a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.experiment-stage { min-width: 0; }
+.experiment-dial, .experiment-form, .experiment-desert, .experiment-loading {
+  min-height: clamp(16rem, 28vw, 27rem);
+}
+.experiment-dial, .experiment-form, .experiment-loading {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(1.2rem, 2.6vw, 2.75rem);
+  background: #f0f1ea;
+}
+.experiment-dial > fieldset { grid-area: 1 / 1; width: min(100%, 35rem); }
+.experiment-desert {
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 6.2%;
+  color: #292f28;
+  overflow: hidden;
+}
+.experiment-desert__title {
+  font: 500 clamp(3.5rem, 7.4vw, 7.5rem)/.81 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.077em;
+}
+.experiment-desert__title i { font-family: Georgia, serif; font-weight: 400; }
+
+.experiment-split .lw-heading, .experiment-split .lw-caption { display: none; }
+.experiment-split .lw-frame { height: clamp(15rem, 27vw, 27rem); }
+.experiment-split .lw-controls { padding: .45rem .65rem; }
+.experiment-form { --ct-sans: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.experiment-form .ct-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+  width: min(100%, 29rem);
+  padding: clamp(1.4rem, 3vw, 3.4rem);
+}
+.experiment-form .ct-name { grid-column: 1; }
+.experiment-form .ct-action { justify-self: start; }
+
+@media (max-width: 43rem) {
+  .experiment-tabs { gap: 1.25rem; }
+  .experiment-tabs button { min-height: 3rem; }
+  .experiment-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .experiment-notes { display: contents; }
+  .experiment-notes p { grid-row: 1; max-width: 42ch; font-size: 1.1rem; }
+  .experiment-notes a { grid-row: 3; justify-self: start; }
+  .experiment-stage { grid-row: 2; }
+  .experiment-dial, .experiment-form, .experiment-loading { padding: 1rem; }
+  .experiment-dial, .experiment-desert, .experiment-loading { min-height: clamp(12rem, 48vw, 16rem); }
+  .experiment-split .lw-frame { height: clamp(12rem, 48vw, 16rem); }
+  .experiment-split .lw-controls button { padding-inline: .5rem; }
+}
+
+@media (max-width: 34rem) {
+  .experiment-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 .4rem;
+    overflow: visible;
+  }
+  .experiment-tabs button {
+    min-height: 44px;
+    padding-inline: .1rem;
+    text-align: start;
+  }
+}

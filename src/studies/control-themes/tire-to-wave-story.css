@@ -1,0 +1,61 @@
+.tw-study {
+  min-height: 100svh;
+  padding: clamp(1rem, 4vw, 4rem);
+  background: #f4f2e9;
+  color: #183732;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+.tw-study h1 {
+  margin: 0 auto clamp(1.25rem, 3vw, 2.75rem);
+  max-width: 80rem;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 600;
+  line-height: .99;
+  letter-spacing: -.065em;
+}
+.tw-stage[open] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 80rem;
+  height: clamp(20rem, 59svh, 39rem);
+  max-height: none;
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  background: #183732;
+  color: #e0f0e9;
+}
+.tw-stage[open]:modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+}
+.tw-stage::backdrop { background: #183732; }
+.tw-art { display: block; width: min(72%, 23rem); height: auto; }
+.tw-stage:modal .tw-art { width: min(80%, 34rem, 112svh); }
+.tw-stage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 .875rem/1.2 'Helvetica Neue', Arial, sans-serif;
+  cursor: pointer;
+}
+.tw-stage button:hover { background: #264842; }
+.tw-stage button:focus-visible { outline: 2px solid #ffd66e; outline-offset: 3px; }
+.tw-stage button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tw-size { position: absolute; right: clamp(.5rem, 2vw, 1.75rem); top: clamp(.5rem, 2vw, 1.75rem); }
+.tw-playback { position: absolute; bottom: clamp(.75rem, 2vw, 1.75rem); border: 1px solid #65857b; }
+@media (prefers-reduced-motion: reduce) {
+  .tw-stage .tw-playback { display: none; }
+}
