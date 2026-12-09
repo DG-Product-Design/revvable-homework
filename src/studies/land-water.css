@@ -1,0 +1,208 @@
+.land-water {
+  --lw-ink: #111716;
+  --lw-paper: #fbfcf7;
+  --lw-signal: #c9fc4b;
+  --lw-margin: clamp(1rem, 3.8vw, 4rem);
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.lw-heading, .lw-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: var(--lw-margin);
+}
+.lw-heading { padding-block: clamp(1rem, 2.2vw, 2.2rem); }
+.lw-heading h1 {
+  font: italic 900 clamp(3rem, 6.4vw, 7rem)/.94 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.085em;
+}
+.lw-heading h1 span {
+  display: inline-block;
+  color: #2e5bc5;
+  font-weight: 500;
+  margin-inline: -.025em .01em;
+}
+.lw-frame {
+  /* One shared crop for the registered pair. A zoom of 1 uses the full photographs. */
+  --lw-photo-zoom: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(21rem, min(50vw, 76svh), 56rem);
+  background: #284f49;
+}
+.lw-scene, .lw-range { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lw-scene { pointer-events: none; }
+.lw-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 58%;
+  transform: scale(var(--lw-photo-zoom));
+  transform-origin: 53% 58%;
+  user-select: none;
+}
+.lw-overlay { clip-path: inset(0 0 0 var(--split)); }
+.lw-range {
+  z-index: 1;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  touch-action: pan-y;
+  margin: 0;
+  border: 0;
+}
+.lw-range::-webkit-slider-runnable-track { height: 100%; }
+.lw-range::-moz-range-track { height: 100%; }
+.lw-range::-webkit-slider-thumb { appearance: none; height: 100%; width: 1px; }
+.lw-range::-moz-range-thumb { height: 100%; width: 1px; border: none; }
+.lw-seam, .lw-handle { position: absolute; pointer-events: none; }
+.lw-seam { inset-block: 0; left: var(--split); width: 2px; background: var(--lw-signal); transform: translateX(-50%); }
+.lw-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 56px;
+  height: 36px;
+  left: clamp(29px, var(--split), calc(100% - 29px));
+  top: 82%;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  background: var(--lw-signal);
+  color: var(--lw-ink);
+}
+.lw-handle svg:first-child { transform: rotate(180deg); }
+.lw-range:focus-visible ~ .lw-handle { outline: 3px solid #101514; outline-offset: 3px; box-shadow: 0 0 0 7px white; }
+.lw-caption {
+  position: absolute;
+  isolation: isolate;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, clamp(20rem, 42vw, 47rem));
+  padding-inline: var(--lw-margin);
+  color: white;
+  pointer-events: none;
+}
+.lw-caption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -20% 0 0;
+  background: radial-gradient(ellipse at left center, rgb(13 19 18 / .8) 8%, rgb(13 19 18 / .58) 43%, transparent 82%);
+}
+.lw-discipline {
+  margin: 0 0 clamp(.45rem, .8vw, .85rem);
+  font-size: clamp(.69rem, 1vw, .95rem);
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lw-caption h2 {
+  margin: 0;
+  font: 900 clamp(2rem, 4.8vw, 5.5rem)/1 Impact, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+.lw-detail {
+  margin: clamp(.8rem, 2vw, 2rem) 0 0;
+  font-size: clamp(.82rem, 1.18vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1.45;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .35);
+}
+.lw-msrp { display: block; font-weight: 750; }
+.lw-financing {
+  display: inline-block;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: rgb(255 255 255 / .6);
+}
+.lw-financing:hover { text-decoration-color: white; }
+.lw-financing:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.lw-actions {
+  display: flex;
+  gap: clamp(.45rem, .8vw, .85rem);
+  margin-top: clamp(1rem, 2.2vw, 2.4rem);
+}
+.lw-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .7rem clamp(.8rem, 1.5vw, 1.6rem);
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: clamp(.72rem, .9vw, .91rem);
+  font-weight: 750;
+  letter-spacing: .025em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.lw-test-ride { background: var(--lw-signal); color: var(--lw-ink); }
+.lw-actions .lw-explore { border-color: currentColor; color: white; background: rgb(13 19 18 / .28); }
+.lw-actions a:hover, .lw-actions a:focus-visible {
+  background: white;
+  color: var(--lw-ink);
+  border-color: white;
+}
+.lw-actions a:focus-visible { outline: 2px solid var(--lw-ink); outline-offset: -4px; }
+.lw-controls { padding-block: .75rem 1.15rem; }
+.lw-presets { display: flex; align-items: center; gap: .25rem; }
+.lw-controls button { min-height: 44px; padding-inline: clamp(.7rem, 1.5vw, 1.4rem); cursor: pointer; font-weight: 600; }
+.lw-presets button[aria-pressed="true"] { background: var(--lw-ink); color: var(--lw-paper); }
+.lw-presets button:hover, .lw-play:hover { text-decoration: underline; text-underline-offset: .22em; }
+.lw-play { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
+.lw-play-icon { width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.lw-pause-icon { width: 8px; height: 11px; border-inline: 3px solid currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .lw-copy[data-enter] { animation: lw-caption-in 1.05s ease-out both; }
+}
+@keyframes lw-caption-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.land-water--embedded {
+  --lw-margin: 0.65rem;
+}
+.land-water--embedded .lw-frame {
+  height: clamp(16rem, 42vw, 27rem);
+}
+.land-water--embedded .lw-caption h2 {
+  font-size: clamp(1.6rem, 4vw, 2.75rem);
+}
+.land-water--embedded .lw-actions {
+  margin-top: 0.75rem;
+}
+.land-water--embedded .lw-detail {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+}
+@media (max-width: 44rem) {
+  .lw-heading { align-items: flex-start; flex-direction: column-reverse; gap: 1.25rem; }
+  .lw-heading h1 { font-size: clamp(3.6rem, 13vw, 5.25rem); }
+  .lw-frame { height: clamp(16rem, 65vw, 25rem); }
+  .lw-scene img { object-position: 12% 58%; }
+  .lw-handle { top: auto; bottom: .4rem; transform: translateX(-50%); z-index: 3; }
+  .lw-caption { width: min(100%, 20rem); }
+  .lw-controls { gap: .25rem; font-size: .875rem; }
+}
+@media (max-width: 30rem) {
+  .lw-request-prefix, .lw-explore svg { display: none; }
+  .lw-actions a { min-width: 4.75rem; padding-inline: .7rem; }
+  .lw-scene img { object-position: left 58%; }
+}

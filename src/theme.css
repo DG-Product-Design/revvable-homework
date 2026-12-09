@@ -1,0 +1,90 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./studies/control-themes/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spectral";
+  src: url("./studies/control-themes/fonts/spectral-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./studies/control-themes/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("./concepts/fonts/chakra-petch-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "chandler";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #faf7ec;
+  --color-base-200: #efeee5;
+  --color-base-300: #c7c6b8;
+  --color-base-content: #202321;
+  --color-primary: #ffd322;
+  --color-primary-content: #202321;
+  --color-secondary: #104753;
+  --color-secondary-content: #fffefa;
+  --color-accent: #a74e2e;
+  --color-accent-content: #fffefa;
+  --color-neutral: #23312e;
+  --color-neutral-content: #f9f7eb;
+  --color-info: #176476;
+  --color-info-content: #ffffff;
+  --color-success: #265947;
+  --color-success-content: #ffffff;
+  --color-warning: #ffdc85;
+  --color-warning-content: #442f0a;
+  --color-error: #a52d2b;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.4rem;
+  --radius-field: 0.3rem;
+  --radius-box: 0.6rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-editorial: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-display: "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-terrain: "Arial Black", "Archivo Black", "Helvetica Neue", Arial, sans-serif;
+  --font-barlow: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --font-spectral: "Spectral", Georgia, serif;
+  --font-plex: "IBM Plex Mono", monospace;
+  --font-chakra: "Chakra Petch", "Arial Narrow", sans-serif;
+  --animate-caption-in: lw-caption-in 1.05s ease-out both;
+
+  @keyframes lw-caption-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  :focus-visible { @apply outline-3 outline-solid outline-offset-3 outline-info; }
+}

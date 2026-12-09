@@ -1,0 +1,342 @@
+.light-experience {
+  --light-ink: #192a27;
+  --light-petrol: #174d4b;
+  --light-frost: rgb(252 253 247 / 64%);
+  --light-gutter: clamp(1.25rem, 4.4vw, 5.75rem);
+  --light-nav-height: clamp(4rem, 6vw, 5.5rem);
+  --light-stage-height: max(33.5rem, calc(100svh - var(--light-nav-height) - 52px));
+  color: var(--light-ink);
+  background: #f8f9f4;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.4;
+}
+.light-dealer {
+  position: relative;
+  z-index: 1;
+  background: #fcfdf9;
+  border-bottom: 1px solid #d9dfd4;
+}
+.light-dealer__inner {
+  max-width: 112rem;
+  min-height: var(--light-nav-height);
+  margin-inline: auto;
+  padding: 0.6rem var(--light-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.light-dealer__inner > span > img {
+  width: clamp(7rem, 10vw, 10.15rem);
+  height: auto;
+}
+.light-dealer__inner > span > span {
+  color: #3a4943;
+  font-size: 0.93rem;
+}
+.light-dealer nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.25vw, 2.5rem);
+}
+.light-dealer a,
+.light-model a,
+.light-finder__shop {
+  color: inherit;
+  text-decoration: none;
+}
+.light-dealer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.light-dealer a:hover,
+.light-model a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.light-experience :is(a, button, select):focus-visible {
+  outline: 3px solid #156f76;
+  outline-offset: 3px;
+}
+
+.light-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: var(--light-stage-height);
+  background: #eeeee3;
+}
+.light-cartography,
+.light-cartography > .survey-sheet,
+.light-cartography > .resting-hero {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.light-cartography .sheet-poster {
+  object-position: 55% 49%;
+}
+.light-cartography .resting-media::after {
+  content: none;
+}
+.light-cartography .resting-replay {
+  bottom: var(--light-gutter);
+  left: var(--light-gutter);
+  right: auto;
+  padding-inline: 1.12rem;
+  background: #fafbf5;
+  color: #244139;
+  border-color: rgb(48 69 53 / 25%);
+}
+.light-stage__content {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1.5fr);
+  column-gap: clamp(0.75rem, 2.15vw, 2.65rem);
+  align-items: center;
+  width: 100%;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6svh, 5rem) var(--light-gutter);
+  pointer-events: none;
+}
+.light-finder,
+.light-model--compact,
+.light-model:not(.light-model--compact) a {
+  background-color: var(--light-frost);
+  border: 1px solid rgb(255 255 249 / 92%);
+  box-shadow:
+    0 9px 28px rgb(32 41 27 / 8%),
+    inset 0 0 0 1px rgb(62 71 43 / 4%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.light-finder {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32rem);
+  padding: clamp(1.4rem, 3vw, 3.1rem);
+  border-radius: 1.35rem;
+  pointer-events: auto;
+}
+.light-finder h1 {
+  margin: -0.045em 0 0 -0.055em;
+  color: var(--light-ink);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(3.65rem, 5.5vw, 6.2rem);
+  font-weight: 540;
+  letter-spacing: -0.075em;
+  line-height: 0.92;
+}
+.light-finder p {
+  margin: clamp(0.85rem, 1.4vw, 1.2rem) 0 clamp(1.4rem, 2.5vw, 2.4rem);
+  color: #395048;
+  font-size: clamp(0.94rem, 1.12vw, 1.125rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+.light-finder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.55rem;
+}
+.light-finder__field {
+  position: relative;
+  flex: 1 1 7.9rem;
+  min-width: 0;
+  background: rgb(255 255 253 / 85%);
+  border: 1px solid #9da99d;
+  border-radius: 0.63rem;
+}
+.light-finder__field span {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.82rem;
+  color: #516052;
+  font-size: 0.69rem;
+  font-weight: 550;
+  pointer-events: none;
+}
+.light-finder__field svg {
+  position: absolute;
+  right: 0.65rem;
+  top: 53%;
+  pointer-events: none;
+}
+.light-finder__field select {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 3.25rem;
+  padding: 1.03rem 1.85rem 0.15rem 0.82rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #20312a;
+  font:
+    600 0.94rem/1.15 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.light-finder__shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: calc(3.25rem + 2px);
+  padding-inline: clamp(0.9rem, 1.3vw, 1.35rem);
+  border-radius: 0.63rem;
+  background: var(--light-petrol);
+  color: white;
+  font-size: 0.93rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.light-finder__shop:hover {
+  background: #103b39;
+}
+.light-model {
+  display: grid;
+  position: relative;
+  justify-items: end;
+  align-self: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+.light-model__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.light-model figcaption {
+  max-width: 100%;
+}
+.light-model a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2rem;
+  color: #263c33;
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: auto;
+}
+.light-model a svg {
+  transform: rotate(-35deg);
+}
+.light-stage--surface .light-stage__content {
+  padding-bottom: var(--light-gutter);
+}
+.light-stage--surface .light-model--compact {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  align-self: end;
+  gap: 0.15rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.75rem;
+  border-radius: 0.85rem;
+}
+.light-model--compact .light-model__image {
+  width: clamp(3.5rem, 6.5vw, 6rem);
+}
+.light-model--compact a {
+  padding-inline: 0.5rem;
+}
+.light-model--compact a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.85rem;
+}
+
+@media (max-width: 51rem) {
+  .light-stage__content {
+    grid-template-columns: minmax(18.25rem, 0.88fr) minmax(0, 1.12fr);
+  }
+}
+@media (max-width: 43rem) {
+  .light-experience {
+    --light-gutter: clamp(0.95rem, 4vw, 1.55rem);
+    --light-nav-height: 4rem;
+  }
+  .light-dealer__inner > span {
+    gap: 0.46rem;
+  }
+  .light-dealer__inner > span > img {
+    width: clamp(5.55rem, 23vw, 7.4rem);
+  }
+  .light-dealer__inner > span > span {
+    padding-inline-start: 0.5rem;
+    font-size: 0.78rem;
+  }
+  .light-dealer nav {
+    gap: 0.72rem;
+  }
+  .light-dealer a {
+    font-size: 0.76rem;
+  }
+  .light-stage__content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    gap: clamp(1.25rem, 3.5svh, 2rem);
+    padding-block: clamp(1.25rem, 3.7svh, 2.35rem);
+  }
+  .light-finder {
+    width: min(100%, 29rem);
+    padding: clamp(1.25rem, 5.5vw, 2rem);
+    border-radius: 1.05rem;
+  }
+  .light-finder h1 {
+    font-size: clamp(3.35rem, 10.5vw, 4.85rem);
+  }
+  .light-finder p {
+    margin-block: 0.75rem 1.12rem;
+  }
+  .light-model {
+    width: min(100%, 28rem);
+    justify-self: end;
+  }
+  .light-model--compact {
+    width: auto;
+  }
+  .light-cartography .resting-poster,
+  .light-cartography .resting-film {
+    object-position: 62% 55%;
+  }
+  .light-stage--surface .light-stage__content {
+    min-height: max(36rem, var(--light-stage-height));
+  }
+  .light-cartography .resting-replay {
+    bottom: calc(var(--light-gutter) + 3.85rem);
+    left: auto;
+    right: var(--light-gutter);
+  }
+}
+@media (max-width: 23rem) {
+  .light-dealer__inner {
+    flex-wrap: wrap;
+    gap: 0.05rem 0.6rem;
+  }
+  .light-dealer nav {
+    gap: 0.55rem;
+  }
+  .light-finder__field {
+    flex-basis: 7rem;
+  }
+  .light-finder__shop {
+    gap: 0.4rem;
+    padding-inline: 0.65rem;
+  }
+}
