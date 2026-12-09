@@ -49,8 +49,8 @@ const mastheadLink =
 
 function DealerMasthead() {
   return (
-    <header className="flex min-h-[clamp(4.2rem,5vw,5.3rem)] items-center gap-[clamp(1.5rem,3.7vw,5rem)] border-b border-[#3a3b36] bg-[#151716] px-(--deck-gutter) py-2 [@media(width<=51rem)]:grid [@media(width<=51rem)]:grid-cols-[1fr_auto] [@media(width<=51rem)]:gap-x-3.2 [@media(width<=51rem)]:gap-y-0 [@media(width<=51rem)]:pt-1.4 [@media(width<=51rem)]:pb-0">
-      <div className="mr-auto flex items-center gap-[clamp(0.8rem,1.2vw,1.35rem)] whitespace-nowrap [@media(width<=51rem)]:min-h-11 [@media(width<=37rem)]:gap-2.4">
+    <header className="flex min-h-[clamp(4.2rem,5vw,5.3rem)] items-center gap-[clamp(1.5rem,3.7vw,5rem)] border-b border-[#3a3b36] bg-[#151716] px-(--deck-gutter) py-2 [@media(width<=51rem)]:grid [@media(width<=51rem)]:grid-cols-[1fr_auto] [@media(width<=51rem)]:gap-x-[0.8rem] [@media(width<=51rem)]:gap-y-0 [@media(width<=51rem)]:pt-[0.35rem] [@media(width<=51rem)]:pb-0">
+      <div className="mr-auto flex items-center gap-[clamp(0.8rem,1.2vw,1.35rem)] whitespace-nowrap [@media(width<=51rem)]:min-h-11 [@media(width<=37rem)]:gap-[0.6rem]">
         <img
           className="h-auto w-[clamp(7rem,10.8vw,10.3rem)] [@media(width<=37rem)]:w-[clamp(5.6rem,25vw,7rem)]"
           src={chandler.logo}
@@ -58,12 +58,12 @@ function DealerMasthead() {
           width="342"
           height="72"
         />
-        <span className="border-l border-[#53544e] pl-[clamp(0.8rem,1.2vw,1.35rem)] text-3.36 text-[#d1d0c7] [@media(width<=37rem)]:pl-2.4 [@media(width<=37rem)]:text-xs">
+        <span className="border-l border-[#53544e] pl-[clamp(0.8rem,1.2vw,1.35rem)] text-[0.84rem] text-[#d1d0c7] [@media(width<=37rem)]:pl-[0.6rem] [@media(width<=37rem)]:text-[0.75rem]">
           Chandler, AZ
         </span>
       </div>
       <nav
-        className="flex items-center gap-[clamp(1.15rem,2.4vw,3.25rem)] text-3.6 [@media(width<=51rem)]:col-span-full [@media(width<=51rem)]:row-start-2 [@media(width<=51rem)]:gap-[clamp(1.2rem,5vw,2.6rem)] [@media(width<=51rem)]:border-t [@media(width<=51rem)]:border-[#3a3b36] [@media(width<=37rem)]:text-3.28"
+        className="flex items-center gap-[clamp(1.15rem,2.4vw,3.25rem)] text-[0.9rem] [@media(width<=51rem)]:col-span-full [@media(width<=51rem)]:row-start-2 [@media(width<=51rem)]:gap-[clamp(1.2rem,5vw,2.6rem)] [@media(width<=51rem)]:border-t [@media(width<=51rem)]:border-[#3a3b36] [@media(width<=37rem)]:text-[0.82rem]"
         aria-label="Dealership"
       >
         <a className={mastheadLink} href={chandler.inventory.all}>
@@ -77,7 +77,7 @@ function DealerMasthead() {
         </a>
       </nav>
       <a
-        className={`${mastheadLink} gap-3.2 text-3.48 [@media(width<=51rem)]:justify-self-end [@media(width<=37rem)]:gap-1.4 [@media(width<=37rem)]:text-3.12 [&_svg]:shrink-0 [&_svg]:-rotate-38 [@media(width<=22rem)]:[&_svg]:hidden`}
+        className={`${mastheadLink} gap-[0.8rem] text-[0.87rem] [@media(width<=51rem)]:justify-self-end [@media(width<=37rem)]:gap-[0.35rem] [@media(width<=37rem)]:text-[0.78rem] [&_svg]:shrink-0 [&_svg]:-rotate-38 [@media(width<=22rem)]:[&_svg]:hidden`}
         href={chandler.testRide}
       >
         Request a test ride <Icon name="arrow" size={16} />
@@ -106,19 +106,19 @@ function CampaignFilm({ film }: { film: CampaignFilmData }) {
         onPlaying={onPlaying}
         onPause={onPause}
       />
-      <div className="px-(--deck-gutter) pt-[clamp(4rem,9vw,10rem)] pb-[clamp(2rem,4.8vw,5.3rem)] [@media(width<=37rem)]:w-full [@media(width<=37rem)]:pt-19 [@media(width<=37rem)]:pb-8">
+      <div className="px-(--deck-gutter) pt-[clamp(4rem,9vw,10rem)] pb-[clamp(2rem,4.8vw,5.3rem)] [@media(width<=37rem)]:w-full [@media(width<=37rem)]:pt-[4.75rem] [@media(width<=37rem)]:pb-8">
         <h1
           id="dark-film-title"
-          className="-ml-0.188 font-chakra text-[clamp(4.7rem,8.9vw,10rem)] leading-0.84 font-bold tracking--0.192 text-[#f8f4ea] uppercase [@media(37rem<width<=51rem)]:text-[clamp(4rem,10.75vw,6rem)] [@media(width<=37rem)]:text-[clamp(3.05rem,11.75vw,4.85rem)]"
+          className="-ml-[0.047em] font-chakra text-[clamp(4.7rem,8.9vw,10rem)] leading-[0.84] font-bold tracking-[-0.048em] text-[#f8f4ea] uppercase [@media(37rem<width<=51rem)]:text-[clamp(4rem,10.75vw,6rem)] [@media(width<=37rem)]:text-[clamp(3.05rem,11.75vw,4.85rem)]"
         >
           {film.title[0]} <br />
           {film.title[1]}
         </h1>
-        <p className="mt-[clamp(1.2rem,1.85vw,2.15rem)] mb-[clamp(1.25rem,1.85vw,2.15rem)] text-[clamp(0.94rem,1.14vw,1.2rem)] leading-1.45 text-pretty text-[#faf8f1] [@media(width<=37rem)]:mt-4 [@media(width<=37rem)]:mb-4.6 [@media(width<=37rem)]:max-w-[28ch]">
+        <p className="mt-[clamp(1.2rem,1.85vw,2.15rem)] mb-[clamp(1.25rem,1.85vw,2.15rem)] text-[clamp(0.94rem,1.14vw,1.2rem)] leading-[1.45] text-pretty text-[#faf8f1] [@media(width<=37rem)]:mt-4 [@media(width<=37rem)]:mb-[1.15rem] [@media(width<=37rem)]:max-w-[28ch]">
           {film.description}
         </p>
         <a
-          className="relative isolate inline-flex min-h-12.8 items-center justify-between gap-7.2 px-5 py-3.2 text-3.72 font-[680] text-[#1c1e1b] before:absolute before:inset-0 before:-z-1 before:bg-[#f1ebdc] before:[clip-path:polygon(0_0,100%_0,100%_calc(100%_-_0.48rem),calc(100%_-_0.48rem)_100%,0_100%)] hover:before:bg-[#ffd397]"
+          className="relative isolate inline-flex min-h-[3.2rem] items-center justify-between gap-[1.8rem] px-[1.25rem] py-[0.8rem] text-[0.93rem] font-[680] text-[#1c1e1b] no-underline before:absolute before:inset-0 before:-z-1 before:bg-[#f1ebdc] before:[clip-path:polygon(0_0,100%_0,100%_calc(100%_-_0.48rem),calc(100%_-_0.48rem)_100%,0_100%)] hover:before:bg-[#ffd397]"
           href={film.href}
         >
           {film.action}
@@ -127,7 +127,7 @@ function CampaignFilm({ film }: { film: CampaignFilmData }) {
       </div>
       <button
         type="button"
-        className="absolute right-(--deck-gutter) bottom-[clamp(1.5rem,3.1vw,3.5rem)] inline-flex min-h-11 cursor-pointer items-center gap-2.6 rounded-2 border border-[#c9c9bda6] bg-[#151816d9] px-3.6 py-2.4 text-3.2 leading-1.2 font-semibold text-[#fffaf0] hover:border-[#fffaf0] hover:bg-[#151816] [@media(width<=37rem)]:top-3.4 [@media(width<=37rem)]:bottom-auto"
+        className="absolute right-(--deck-gutter) bottom-[clamp(1.5rem,3.1vw,3.5rem)] inline-flex min-h-11 cursor-pointer items-center gap-[0.65rem] rounded-[2px] border border-[#c9c9bda6] bg-[#151816d9] px-[0.9rem] py-[0.6rem] text-[0.8rem] leading-[1.2] font-semibold text-[#fffaf0] hover:border-[#fffaf0] hover:bg-[#151816] [@media(width<=37rem)]:top-[0.85rem] [@media(width<=37rem)]:bottom-auto"
         onClick={togglePlayback}
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -147,12 +147,12 @@ export default function DarkExperience({ variant = 'copper' }: { variant?: DarkV
       <main className="flex flex-1 flex-col">
         <CampaignFilm key={film.src} film={film} />
         <nav
-          className="grid min-h-[clamp(5rem,6.65vw,7rem)] grid-cols-[0.78fr_repeat(3,1fr)] items-center border-t border-[#494b44] bg-[#202220] px-(--deck-gutter) py-3.8 [@media(width<=51rem)]:grid-cols-3 [@media(width<=51rem)]:py-3"
+          className="grid min-h-[clamp(5rem,6.65vw,7rem)] grid-cols-[0.78fr_repeat(3,1fr)] items-center border-t border-[#494b44] bg-[#202220] px-(--deck-gutter) py-[0.95rem] [@media(width<=51rem)]:grid-cols-3 [@media(width<=51rem)]:py-3"
           aria-label="Shop by vehicle"
         >
           <span
             aria-hidden="true"
-            className="pr-4 text-3.4 text-[#c1c0b5] [@media(width<=51rem)]:col-span-full [@media(width<=51rem)]:mb-0.88 [@media(width<=51rem)]:text-3.12"
+            className="pr-4 text-[0.85rem] text-[#c1c0b5] [@media(width<=51rem)]:col-span-full [@media(width<=51rem)]:mb-[0.22rem] [@media(width<=51rem)]:text-[0.78rem]"
           >
             Shop by vehicle
           </span>
@@ -160,7 +160,7 @@ export default function DarkExperience({ variant = 'copper' }: { variant?: DarkV
             <a
               key={name}
               href={href}
-              className="flex min-h-11 items-center justify-between gap-2.4 border-l border-[#53544e] px-[clamp(0.85rem,2vw,2.6rem)] py-2.2 font-chakra text-[clamp(1.05rem,1.5vw,1.65rem)] leading-1.2 font-bold tracking--0.16 last:pr-0 hover:text-[#ffd397] [@media(width<=51rem)]:first-of-type:border-l-0 [@media(width<=51rem)]:first-of-type:pl-0 [@media(width<=37rem)]:gap-0.6 [@media(22rem<width<=37rem)]:px-2.64 [@media(width<=37rem)]:py-1.2 [@media(width<=37rem)]:text-[clamp(0.84rem,3.42vw,1.15rem)] [@media(width<=22rem)]:px-1.68 [&_svg]:shrink-0 [&_svg]:-rotate-38 [@media(width<=37rem)]:[&_svg]:w-3.25"
+              className="flex min-h-11 items-center justify-between gap-[0.6rem] border-l border-[#53544e] px-[clamp(0.85rem,2vw,2.6rem)] py-[0.55rem] font-chakra text-[clamp(1.05rem,1.5vw,1.65rem)] leading-[1.2] font-bold tracking-[-0.04em] no-underline last:pr-0 hover:text-[#ffd397] [@media(width<=51rem)]:first-of-type:border-l-0 [@media(width<=51rem)]:first-of-type:pl-0 [@media(width<=37rem)]:gap-[0.15rem] [@media(22rem<width<=37rem)]:px-[0.66rem] [@media(width<=37rem)]:py-[0.3rem] [@media(width<=37rem)]:text-[clamp(0.84rem,3.42vw,1.15rem)] [@media(width<=22rem)]:px-[0.42rem] [&_svg]:shrink-0 [&_svg]:-rotate-38 [@media(width<=37rem)]:[&_svg]:w-[13px]"
             >
               {name}
               <Icon name="arrow" size={17} />

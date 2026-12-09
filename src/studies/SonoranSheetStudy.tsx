@@ -21,7 +21,7 @@ interface SheetStudyFrameProps {
 }
 
 const sheetNavLink =
-  'inline-flex min-h-11 items-center text-3.52 font-semibold text-inherit no-underline hover:underline hover:underline-offset-1 [@media(max-width:30rem)]:text-3.12';
+  'inline-flex min-h-11 items-center text-[0.88rem] font-semibold text-inherit no-underline hover:underline hover:underline-offset-1 [@media(max-width:30rem)]:text-[0.78rem]';
 
 export function SheetStudyFrame({ dealer, children, fillContainer = false }: SheetStudyFrameProps) {
   return (
@@ -31,11 +31,11 @@ export function SheetStudyFrame({ dealer, children, fillContainer = false }: She
         fillContainer && 'flex min-h-0 flex-1 flex-col',
       )}
     >
-      <header className="flex min-h-(--masthead-height) items-center justify-between gap-6 border-b border-[#d9d9ce] px-(--sheet-gutter) py-2.4 [@media(22rem<width<=30rem)]:gap-3 [@media(max-width:22rem)]:gap-1.8 [@media(max-width:22rem)]:px-2.2">
+      <header className="flex min-h-(--masthead-height) items-center justify-between gap-6 border-b border-[#d9d9ce] px-(--sheet-gutter) py-[0.6rem] [@media(22rem<width<=30rem)]:gap-3 [@media(max-width:22rem)]:gap-[0.45rem] [@media(max-width:22rem)]:px-[0.55rem]">
         <DealerBrand dealer={dealer} />
         <nav
           aria-label="Dealership"
-          className="flex gap-[clamp(.9rem,2.4vw,2.5rem)] [@media(22rem<width<=30rem)]:gap-3 [@media(max-width:22rem)]:gap-1.8"
+          className="flex gap-[clamp(.9rem,2.4vw,2.5rem)] [@media(22rem<width<=30rem)]:gap-3 [@media(max-width:22rem)]:gap-[0.45rem]"
         >
           <a className={sheetNavLink} href={dealer.inventory.all}>
             Inventory
@@ -45,7 +45,37 @@ export function SheetStudyFrame({ dealer, children, fillContainer = false }: She
           </a>
         </nav>
       </header>
-      <main className={fillContainer ? 'flex min-h-0 flex-1 flex-col' : undefined}>{children}</main> </div> ); } export function SheetInventoryLink({ dealer }: { dealer: Dealer }) { return ( <a className="pointer-events-auto inline-flex min-h-11.5 items-center gap-4.2 rounded-3 bg-[#a44024] px-4.8 py-3.4 text-[clamp(.86rem,1.05vw,1.04rem)] leading-none font-[650] text-white no-underline hover:bg-[#80331e]" href={dealer.inventory.sideBySides} > Shop side-by-sides <Icon name="arrow" size={18} /> </a> ); } export function SonoranSheetStudy({ dealer = chandler, fillContainer = false, rippleEllipticity = fullscreenRippleDefaults.rippleEllipticity, rippleTravel = fullscreenRippleDefaults.rippleTravel, rippleLiftHeight = fullscreenRippleDefaults.rippleLiftHeight, rippleSize = fullscreenRippleDefaults.rippleSize, rippleSettleTime = fullscreenRippleDefaults.rippleSettleTime, rippleFlickSensitivity = fullscreenRippleDefaults.rippleFlickSensitivity, }: SonoranSheetProps) { return ( <SheetStudyFrame dealer={dealer} fillContainer={fillContainer}> <SurveySheet className={cn( 'grid content-center bg-[#f2efe2] [@media(max-width:44rem)]:[--sheet-position:54%_50%]',
+      <main className={fillContainer ? 'flex min-h-0 flex-1 flex-col' : undefined}>{children}</main>
+    </div>
+  );
+}
+
+export function SheetInventoryLink({ dealer }: { dealer: Dealer }) {
+  return (
+    <a
+      className="pointer-events-auto inline-flex min-h-[46px] items-center gap-[1.05rem] rounded-[3px] bg-[#a44024] px-[1.2rem] py-[0.85rem] text-[clamp(.86rem,1.05vw,1.04rem)] leading-none font-[650] text-white no-underline hover:bg-[#80331e]"
+      href={dealer.inventory.sideBySides}
+    >
+      Shop side-by-sides <Icon name="arrow" size={18} />
+    </a>
+  );
+}
+
+export function SonoranSheetStudy({
+  dealer = chandler,
+  fillContainer = false,
+  rippleEllipticity = fullscreenRippleDefaults.rippleEllipticity,
+  rippleTravel = fullscreenRippleDefaults.rippleTravel,
+  rippleLiftHeight = fullscreenRippleDefaults.rippleLiftHeight,
+  rippleSize = fullscreenRippleDefaults.rippleSize,
+  rippleSettleTime = fullscreenRippleDefaults.rippleSettleTime,
+  rippleFlickSensitivity = fullscreenRippleDefaults.rippleFlickSensitivity,
+}: SonoranSheetProps) {
+  return (
+    <SheetStudyFrame dealer={dealer} fillContainer={fillContainer}>
+      <SurveySheet
+        className={cn(
+          'grid content-center bg-[#f2efe2] [@media(max-width:44rem)]:[--sheet-position:54%_50%]',
           fillContainer
             ? 'min-h-auto flex-1'
             : 'min-h-[max(32rem,calc(100svh-var(--masthead-height)))] [@media(max-width:44rem)]:min-h-[calc(100svh-var(--masthead-height))]',
@@ -59,9 +89,9 @@ export function SheetStudyFrame({ dealer, children, fillContainer = false }: She
         rippleSettleTime={rippleSettleTime}
         rippleFlickSensitivity={rippleFlickSensitivity}
       >
-        <div className="mx-auto grid w-full max-w-448 grid-cols-[minmax(0,36fr)_minmax(0,64fr)] items-center gap-[clamp(.75rem,2vw,2.25rem)] px-(--sheet-gutter) py-[clamp(3.5rem,7vw,6.5rem)] [@media(max-width:44rem)]:grid-cols-1 [@media(max-width:44rem)]:gap-[clamp(2rem,5svh,3rem)] [@media(max-width:44rem)]:py-[clamp(2.25rem,6.5svh,4.5rem)]">
+        <div className="mx-auto grid w-full max-w-[112rem] grid-cols-[minmax(0,36fr)_minmax(0,64fr)] items-center gap-[clamp(.75rem,2vw,2.25rem)] px-(--sheet-gutter) py-[clamp(3.5rem,7vw,6.5rem)] [@media(max-width:44rem)]:grid-cols-1 [@media(max-width:44rem)]:gap-[clamp(2rem,5svh,3rem)] [@media(max-width:44rem)]:py-[clamp(2.25rem,6.5svh,4.5rem)]">
           <div>
-            <h1 className="mb-[clamp(1.5rem,2.8vw,3rem)] -ml-0.22 font-spectral text-[clamp(4rem,8.8vw,10rem)] leading-0.82 font-normal tracking--0.312 [@media(max-width:44rem)]:text-[clamp(4.8rem,14.8vw,6.5rem)]">
+            <h1 className="mb-[clamp(1.5rem,2.8vw,3rem)] -ml-[0.055em] font-spectral text-[clamp(4rem,8.8vw,10rem)] leading-[0.82] font-normal tracking-[-0.078em] [@media(max-width:44rem)]:text-[clamp(4.8rem,14.8vw,6.5rem)]">
               Sonoran
               <br />
               Survey
@@ -80,9 +110,9 @@ export function SheetStudyFrame({ dealer, children, fillContainer = false }: She
               draggable="false"
               alt="Black Can-Am Maverick at a front three-quarter angle, with the front tire and suspension in view."
             />
-            <figcaption className="mt-1.8 flex justify-end [@media(max-width:44rem)]:mt-0">
+            <figcaption className="mt-[0.45rem] flex justify-end [@media(max-width:44rem)]:mt-0">
               <a
-                className="inline-flex min-h-11 items-center gap-2.6 text-3.44 font-[650] underline decoration-[#242c25]/38 underline-offset-0.88 [text-shadow:0_0_3px_#fbf9ed,0_0_7px_#fbf9ed] after:absolute after:inset-0 group-hover:decoration-current"
+                className="inline-flex min-h-11 items-center gap-[0.65rem] text-[0.86rem] font-[650] underline decoration-[#242c25]/38 underline-offset-[0.22em] [text-shadow:0_0_3px_#fbf9ed,0_0_7px_#fbf9ed] after:absolute after:inset-0 group-hover:decoration-current"
                 aria-label="Explore the Can-Am Maverick R MAX"
                 href={`${dealer.inventory.sideBySides}&customSearch=Maverick+R+MAX`}
               >

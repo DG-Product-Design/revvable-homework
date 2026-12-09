@@ -146,7 +146,7 @@ export function TerrainHero({ dealer = chandler, onAsk }: HeroProps) {
       'min-[801px]:px-[clamp(1.25rem,5.3vw,5.2rem)] min-[801px]:py-[clamp(2.5rem,6vw,6rem)]',
     )}>
       <div className="text-center min-[801px]:col-start-1 min-[801px]:row-start-1 min-[801px]:text-start">
-        <h1 className="font-terrain text-[clamp(3.45rem,11.9vw,6.3rem)] leading-0.93 font-black tracking--0.34 italic min-[801px]:text-[clamp(4.1rem,7vw,7.9rem)]">
+        <h1 className="font-terrain text-[clamp(3.45rem,11.9vw,6.3rem)] leading-[0.93] font-black tracking-[-0.085em] italic min-[801px]:text-[clamp(4.1rem,7vw,7.9rem)]">
           Dial in your <span className={cn(
             'mx-auto block w-fit min-[801px]:mx-0 after:mt-[.07em] after:ml-[.05em] after:block after:h-[.15em] after:w-[98%] after:bg-primary',
             'after:[clip-path:polygon(0_73%,7%_44%,19%_27%,38%_11%,58%_4%,78%_15%,95%_44%,100%_62%,84%_47%,69%_45%,46%_54%,27%_72%,1%_100%)]',

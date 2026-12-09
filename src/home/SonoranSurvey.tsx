@@ -25,13 +25,13 @@ export function SonoranSurveyHero({ dealer = chandler, onAsk }: Partial<HeroProp
           )}
         >
           <div>
-            <p className="flex items-center gap-2 text-xs font-semibold tracking-68 uppercase">
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.17em] uppercase">
               <span className="text-accent">
                 <Icon name="pin" size={15} />
               </span>
               {dealer.placeName ?? dealer.shortName}
             </p>
-            <h1 className="mt-5 mb-7 font-[Didot,'Bodoni_MT',Georgia,serif] text-[clamp(4.8rem,18vw,8rem)] leading-0.84 font-normal tracking--0.256 md:mt-6 md:mb-10 md:text-[clamp(5.25rem,8.9vw,8.75rem)]">
+            <h1 className="mt-5 mb-7 font-[Didot,'Bodoni_MT',Georgia,serif] text-[clamp(4.8rem,18vw,8rem)] leading-[0.84] font-normal tracking-[-0.064em] md:mt-6 md:mb-10 md:text-[clamp(5.25rem,8.9vw,8.75rem)]">
               Sonoran <span className="block">Survey</span>
             </h1>
             <InventoryLink
